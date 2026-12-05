@@ -2,6 +2,8 @@
 
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
+import { SITE } from "@/lib/site";
+import { SocialLinks } from "@/components/ui/social-links";
 
 const FOOTER_COLUMNS = [
   {
@@ -31,6 +33,12 @@ const FOOTER_COLUMNS = [
       { label: "Terms", href: "/about" },
     ],
   },
+];
+
+const CONTACT_ITEMS = [
+  { label: SITE.fullAddress, href: undefined as string | undefined, icon: "M12 21s-6-5.6-6-10a6 6 0 1112 0c0 4.4-6 10-6 10zm0-7.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" },
+  { label: SITE.phoneDisplay, href: SITE.whatsapp as string | undefined, icon: "M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" },
+  { label: SITE.email as string, href: `mailto:${SITE.email}` as string | undefined, icon: "M4 6h16v12H4zM4 7l8 6 8-6" },
 ];
 
 // Fixed positions (no randomness) so server and client render identically.
@@ -190,9 +198,23 @@ export default function Footer() {
               Bold ideas, engineered into intelligent software that scales with
               your business.
             </p>
-            <address className="mt-4 not-italic text-[11px] sm:text-xs leading-relaxed text-white/60">
-              Chronodec IT · Kandy, Central Province, Sri Lanka
+            <address className="mt-6 not-italic space-y-3 text-xs text-white/75">
+              {CONTACT_ITEMS.map((item) => (
+                <p key={item.label} className="flex items-start gap-3">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 mt-px shrink-0 text-[#38d9d0]" aria-hidden="true">
+                    <path d={item.icon} />
+                  </svg>
+                  {item.href ? (
+                    <a href={item.href} {...(item.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="hover:text-white transition-colors">
+                      {item.label}
+                    </a>
+                  ) : (
+                    <span>{item.label}</span>
+                  )}
+                </p>
+              ))}
             </address>
+            <SocialLinks className="mt-6" />
           </div>
 
           {FOOTER_COLUMNS.map((column, index) => (

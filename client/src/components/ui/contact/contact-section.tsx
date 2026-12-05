@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import { EightPointStar } from "@/components/ui/eight-point-star";
+import { SITE } from "@/lib/site";
+import { SocialLinks } from "@/components/ui/social-links";
 
 const INTERESTS = [
   "Web Design",
@@ -12,13 +14,6 @@ const INTERESTS = [
   "ERP Software",
   "E-Commerce",
   "Digital Marketing & SEO",
-];
-
-const SOCIALS = [
-  { label: "Facebook", path: "M14 8h2V5h-2.5C11.6 5 10.5 6.2 10.5 8v1.5H8.5v3h2V19h3v-6.5H15.7l.4-3h-2.6V8.3c0-.2.2-.3.5-.3z" },
-  { label: "Instagram", path: "M8 5h8a3 3 0 013 3v8a3 3 0 01-3 3H8a3 3 0 01-3-3V8a3 3 0 013-3zm4 3.5A3.5 3.5 0 1012 15.5 3.5 3.5 0 0012 8.5zm4.2-1.2a.8.8 0 100 1.6.8.8 0 000-1.6z" },
-  { label: "LinkedIn", path: "M7 10v7H4.5v-7H7zM5.8 6.5a1.4 1.4 0 110 2.8 1.4 1.4 0 010-2.8zM10 10h2.4v1c.4-.7 1.3-1.2 2.4-1.2 2.3 0 3.2 1.4 3.2 3.7V17h-2.5v-3.2c0-1-.3-1.7-1.3-1.7-1 0-1.7.7-1.7 1.8V17H10v-7z" },
-  { label: "X", path: "M6 6l12 12M18 6L6 18" },
 ];
 
 const FIELD =
@@ -115,29 +110,21 @@ export default function ContactSection() {
                 <span className="text-[#38d9d0]">starts with a plan.</span>
               </h2>
 
-              <ul className="mt-8 flex items-center gap-2.5">
-                {SOCIALS.map((s) => (
-                  <li key={s.label}>
-                    <a
-                      href="#"
-                      aria-label={s.label}
-                      className="w-8 h-8 rounded-full bg-white/15 border border-white/30 backdrop-blur-sm text-white flex items-center justify-center hover:bg-white hover:text-[#02272c] transition-colors"
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill={s.label === "X" ? "none" : "currentColor"}
-                        stroke={s.label === "X" ? "currentColor" : "none"}
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        className="w-4 h-4"
-                        aria-hidden="true"
-                      >
-                        <path d={s.path} />
-                      </svg>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <SocialLinks className="mt-8" />
+
+              <address className="mt-6 not-italic text-sm leading-relaxed text-white/80 space-y-1">
+                <p>{SITE.fullAddress}</p>
+                <p>
+                  <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                    WhatsApp {SITE.phoneDisplay}
+                  </a>
+                </p>
+                <p>
+                  <a href={`mailto:${SITE.email}`} className="hover:text-white">
+                    {SITE.email}
+                  </a>
+                </p>
+              </address>
             </div>
           </div>
 

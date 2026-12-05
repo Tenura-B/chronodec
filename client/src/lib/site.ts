@@ -20,19 +20,24 @@ export const SITE = {
   language: "en",
   foundingLocation: "Kandy, Sri Lanka",
   address: {
-    street: clean(process.env.NEXT_PUBLIC_ADDRESS_STREET),
-    locality: "Kandy",
+    street: clean(process.env.NEXT_PUBLIC_ADDRESS_STREET) ?? "360, Meewathura",
+    locality: "Peradeniya, Kandy",
     region: "Central Province",
-    postalCode: clean(process.env.NEXT_PUBLIC_ADDRESS_POSTAL_CODE),
+    postalCode: clean(process.env.NEXT_PUBLIC_ADDRESS_POSTAL_CODE) ?? "20564",
     countryCode: "LK",
     country: "Sri Lanka",
   },
-  /** Approximate city centre of Kandy. Replace with your exact office pin for best local results. */
-  geo: { latitude: 7.2906, longitude: 80.6337 },
-  email: clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
-  phone: clean(process.env.NEXT_PUBLIC_CONTACT_PHONE),
+  /** Approximate centre of Peradeniya. Replace with your exact office pin for best local results. */
+  geo: { latitude: 7.2597, longitude: 80.5955 },
+  email: clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL) ?? "chronodec@gmail.com",
+  phone: clean(process.env.NEXT_PUBLIC_CONTACT_PHONE) ?? "+94776548782",
+  phoneDisplay: "077 654 8782",
+  whatsapp: "https://wa.me/94776548782",
+  facebook: "https://www.facebook.com/share/1KGgJEWj85/",
+  instagram: "https://www.instagram.com/chronodec/",
+  fullAddress: "360, Meewathura, Peradeniya, Kandy, Sri Lanka, 20564",
   /** Comma-separated profile URLs (Facebook, LinkedIn, Instagram, X, YouTube, Google Business Profile). */
-  sameAs: (clean(process.env.NEXT_PUBLIC_SOCIAL_LINKS) ?? "")
+  sameAs: (clean(process.env.NEXT_PUBLIC_SOCIAL_LINKS) ?? "https://www.facebook.com/share/1KGgJEWj85/,https://www.instagram.com/chronodec/")
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean),
