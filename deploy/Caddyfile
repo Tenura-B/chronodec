@@ -1,0 +1,26 @@
+# Caddy gets and renews HTTPS certificates for chronodec.com automatically (Let's Encrypt).
+# Requirements: DNS A records for chronodec.com and www.chronodec.com point to this VPS,
+# and ports 80 + 443 are open.
+
+www.chronodec.com {
+	redir https://chronodec.com{uri} permanent
+}
+
+chronodec.com {
+	encode zstd gzip
+	reverse_proxy app:3000
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+
+	# Static assets can be cached hard by browsers and CDNs
+	@static path /_next/static/* /images/*
+	header @static Cache-Control "public, max-age=31536000, immutable"
+
+	log {
+		output stdout
+		format console
+	}
+}

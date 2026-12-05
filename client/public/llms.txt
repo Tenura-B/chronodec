@@ -1,0 +1,31 @@
+# Chronodec IT
+
+> Chronodec IT is a digital marketing and IT agency based in Kandy, Sri Lanka. We design and build websites, mobile apps, AI automation, ERP and e-commerce systems, and grow businesses with SEO and digital marketing. We serve clients in Kandy, across Sri Lanka and internationally.
+
+## Quick facts
+- Website: https://chronodec.com
+- Business type: Digital marketing agency, software development company, IT services
+- Location: Kandy, Central Province, Sri Lanka
+- Service area: Kandy, Colombo, all of Sri Lanka, and remote clients worldwide
+- Languages: English, Sinhala
+- Typical first delivery: 4-8 weeks for a first working version
+
+## Services
+- Web Design: modern, conversion-focused interfaces
+- Web Development: fast, secure, scalable websites and web apps
+- Mobile App Development: iOS and Android apps
+- AI-Driven Solutions: AI features, smart search, predictions, chatbots
+- AI Agents & Automation: custom agents and workflow automation
+- ERP Software: inventory, finance, HR and operations systems
+- ERP & E-Commerce: online stores connected live to back-office systems
+- Digital Marketing & SEO: technical SEO, local SEO, content and paid campaigns
+
+## Key pages
+- Home: /
+- About and services: /about
+- Our work (portfolio): /work
+- Blog: /blog
+- Contact and quotation requests: /contact
+
+## Contact
+Request a quotation or start a project at /contact.

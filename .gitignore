@@ -1,0 +1,19 @@
+# dependencies / build output
+node_modules/
+.next/
+.next-*/
+out/
+*.tsbuildinfo
+
+# secrets (never commit)
+.env
+.env.*
+!.env.example
+
+# originals of images that were converted to WebP (kept locally as a backup)
+image-originals/
+
+# misc
+.DS_Store
+npm-debug.log*
+.vscode/
