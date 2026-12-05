@@ -30,6 +30,10 @@ jobs:
       - name: Lint
         run: npx eslint . --max-warnings=0
 
+      # Next.js generates global types such as LayoutProps/PageProps; they must exist before tsc runs
+      - name: Generate Next.js types
+        run: npx next typegen
+
       - name: Type-check
         run: npx tsc --noEmit
 

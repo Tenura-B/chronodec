@@ -29,6 +29,8 @@ jobs:
           cache-dependency-path: client/package-lock.json
       - run: npm ci
       - run: npx eslint . --max-warnings=0
+      # Next.js generates global types such as LayoutProps/PageProps; they must exist before tsc runs
+      - run: npx next typegen
       - run: npx tsc --noEmit
 
   build:
