@@ -17,6 +17,15 @@ interface SiteNavbarProps {
 
 export default function SiteNavbar({ active, className = "" }: SiteNavbarProps) {
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const MOBILE_LINKS: { label: string; href: string; page?: NavbarPage }[] = [
+    { label: "Home", href: "/", page: "home" },
+    { label: "About", href: "/about", page: "about" },
+    { label: "Our Work", href: "/work", page: "work" },
+    { label: "Blog", href: "/blog", page: "blog" },
+    { label: "Contact", href: "/contact", page: "contact" },
+  ];
 
   const linkClass = (page: NavbarPage) =>
     `relative transition-colors py-0.5 hover:text-white ${
@@ -32,7 +41,12 @@ export default function SiteNavbar({ active, className = "" }: SiteNavbarProps) 
     ) : null;
 
   return (
-          <header className={`relative z-30 w-full px-4 pt-2.5 sm:pt-3.5 xl:pt-5 ${className}`}>
+          <header
+            className={`relative z-30 w-full px-4 pt-2.5 sm:pt-3.5 xl:pt-5 ${className}`}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") setMobileOpen(false);
+            }}
+          >
             <div className="relative w-full max-w-[660px] xl:max-w-[720px] 2xl:max-w-[760px] mx-auto px-4 sm:px-5 py-2 xl:py-2.5 rounded-2xl bg-[#040608]/85 backdrop-blur-md border border-white/[0.09] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.8)] flex items-center justify-between">
               {/* Left: ✳ Chronodeck */}
               <Link href="/" className="flex items-center gap-2 text-white/95 hover:text-white transition-colors">
@@ -201,7 +215,7 @@ export default function SiteNavbar({ active, className = "" }: SiteNavbarProps) 
               {/* Right: Let's Talk → (original rectangular button style) */}
               <Link
                 href="/contact"
-                className="flex items-center gap-2 px-3.5 py-1.5 border border-white/25 bg-transparent hover:bg-white/10 hover:border-white/45 text-[11px] xl:text-[12px] tracking-wide text-white/90 transition-colors cursor-pointer"
+                className="hidden sm:flex items-center gap-2 px-3.5 py-1.5 border border-white/25 bg-transparent hover:bg-white/10 hover:border-white/45 text-[11px] xl:text-[12px] tracking-wide text-white/90 transition-colors cursor-pointer"
               >
                 <span>Let&apos;s Talk</span>
                 <svg
@@ -215,6 +229,83 @@ export default function SiteNavbar({ active, className = "" }: SiteNavbarProps) 
                   <path strokeLinecap="round" strokeLinejoin="round" d="M2.5 7h9M8 3.5L11.5 7 8 10.5" />
                 </svg>
               </Link>
+
+              {/* Mobile: hamburger */}
+              <button
+                type="button"
+                className="sm:hidden -mr-1 w-9 h-9 flex items-center justify-center rounded-lg text-white/90 hover:bg-white/10 transition-colors cursor-pointer"
+                aria-label={mobileOpen ? "Close menu" : "Open menu"}
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-menu"
+                onClick={() => setMobileOpen((v) => !v)}
+              >
+                <span className="relative block w-5 h-3.5" aria-hidden="true">
+                  <span
+                    className={`absolute left-0 w-5 h-[1.5px] rounded bg-current transition-all duration-300 ${
+                      mobileOpen ? "top-1/2 -translate-y-1/2 rotate-45" : "top-0"
+                    }`}
+                  />
+                  <span
+                    className={`absolute left-0 top-1/2 -translate-y-1/2 w-5 h-[1.5px] rounded bg-current transition-opacity duration-200 ${
+                      mobileOpen ? "opacity-0" : "opacity-100"
+                    }`}
+                  />
+                  <span
+                    className={`absolute left-0 w-5 h-[1.5px] rounded bg-current transition-all duration-300 ${
+                      mobileOpen ? "top-1/2 -translate-y-1/2 -rotate-45" : "bottom-0"
+                    }`}
+                  />
+                </span>
+              </button>
+
+              {/* Mobile: menu panel */}
+              <div
+                id="mobile-menu"
+                className={`sm:hidden absolute left-0 right-0 top-full mt-2 origin-top rounded-2xl border border-white/[0.09] bg-[#040608]/95 backdrop-blur-xl p-2 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.9)] transition-all duration-200 ${
+                  mobileOpen
+                    ? "opacity-100 translate-y-0 pointer-events-auto"
+                    : "opacity-0 -translate-y-2 pointer-events-none"
+                }`}
+              >
+                <nav aria-label="Mobile">
+                  <ul className="flex flex-col">
+                    {MOBILE_LINKS.map((item) => {
+                      const isActive = item.page === active;
+                      return (
+                        <li key={item.href}>
+                          <Link
+                            href={item.href}
+                            onClick={() => setMobileOpen(false)}
+                            tabIndex={mobileOpen ? 0 : -1}
+                            aria-current={isActive ? "page" : undefined}
+                            className={`flex items-center justify-between rounded-xl px-4 py-3 text-[15px] transition-colors ${
+                              isActive
+                                ? "bg-white/[0.07] text-white"
+                                : "text-white/75 hover:bg-white/[0.05] hover:text-white"
+                            }`}
+                          >
+                            <span>{item.label}</span>
+                            {isActive && (
+                              <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#38d9d0]" />
+                            )}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </nav>
+                <Link
+                  href="/contact"
+                  onClick={() => setMobileOpen(false)}
+                  tabIndex={mobileOpen ? 0 : -1}
+                  className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-[13px] font-medium text-black hover:bg-zinc-200 transition-colors"
+                >
+                  <span>Let&apos;s Talk</span>
+                  <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-3 h-3" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M2.5 7h9M8 3.5L11.5 7 8 10.5" />
+                  </svg>
+                </Link>
+              </div>
             </div>
           </header>
   );
