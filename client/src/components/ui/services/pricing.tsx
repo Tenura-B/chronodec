@@ -163,7 +163,7 @@ export default function Pricing() {
                   </p>
 
                   <Link
-                    href="#contact"
+                    href="/contact"
                     className={`mt-6 flex items-center justify-center w-full rounded-full py-3 text-[13px] font-medium transition-colors ${
                       f
                         ? "bg-[#38d9d0] text-[#02272c] hover:bg-[#5eead4]"

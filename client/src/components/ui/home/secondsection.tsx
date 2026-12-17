@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { EightPointStar } from "@/components/ui/eight-point-star";
 import PartnerLogoStrip from "@/components/ui/partner-logo-strip";
@@ -35,7 +35,7 @@ const LEFT_SERVICES: ServiceItem[] = [
     accentGlow: "rgba(34, 229, 212, 0.28)",
   },
   {
-    id: "web-mobile",
+    id: "web-development",
     index: "02",
     tag: "Engineering",
     title: "Web & Mobile App Development",
@@ -52,7 +52,7 @@ const LEFT_SERVICES: ServiceItem[] = [
 
 const RIGHT_SERVICES: ServiceItem[] = [
   {
-    id: "erp-ecommerce",
+    id: "ecommerce-development",
     index: "03",
     tag: "Scale & Systems",
     title: "ERP & E-Commerce",
@@ -66,7 +66,7 @@ const RIGHT_SERVICES: ServiceItem[] = [
     accentGlow: "rgba(110, 100, 255, 0.28)",
   },
   {
-    id: "digital-marketing",
+    id: "digital-marketing-seo",
     index: "04",
     tag: "Growth & Reach",
     title: "Digital Marketing",
@@ -210,7 +210,8 @@ function ServicePanel({ service, isExpanded, onActivate }: ServicePanelProps) {
           </div>
 
           <Link
-            href="/about"
+            href={`/services/${service.id}`}
+            aria-label={`${service.title} details`}
             onClick={(e) => e.stopPropagation()}
             className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#22e5d4] hover:text-white transition-colors shrink-0"
           >
@@ -306,6 +307,87 @@ function CenterContainer({ isExpanded, onActivate }: CenterContainerProps) {
   );
 }
 
+// Scroll-driven word fill, matching the About page services statement.
+const STATEMENT: { text: string; accent?: boolean }[] = [
+  { text: "We build intelligent digital systems to help ambitious" },
+  { text: "brands scale and lead their industries.", accent: true },
+];
+
+const STATEMENT_WORDS = STATEMENT.flatMap((part) =>
+  part.text.split(" ").map((w) => ({ w, accent: !!part.accent })),
+);
+
+type RGB = [number, number, number];
+const WORD_BASE: RGB = [212, 212, 216]; // zinc-300
+const WORD_DARK: RGB = [9, 9, 11]; // zinc-950
+const WORD_TEAL: RGB = [26, 130, 128]; // #1a8280
+
+function mixColor(a: RGB, b: RGB, t: number) {
+  return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",")})`;
+}
+
+function ScrollRevealHeading() {
+  const headingRef = useRef<HTMLHeadingElement | null>(null);
+  const wordRefs = useRef<(HTMLSpanElement | null)[]>([]);
+
+  useEffect(() => {
+    const heading = headingRef.current;
+    if (!heading) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const rect = heading.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const start = vh * 0.85;
+      const end = vh * 0.55;
+      const raw = (start - rect.top) / (start - end + rect.height);
+      const p = reduce ? 1 : Math.min(1, Math.max(0, raw));
+      const n = STATEMENT_WORDS.length;
+      STATEMENT_WORDS.forEach((word, i) => {
+        const el = wordRefs.current[i];
+        if (!el) return;
+        const t = Math.min(1, Math.max(0, p * (n + 2) - i));
+        el.style.color = mixColor(WORD_BASE, word.accent ? WORD_TEAL : WORD_DARK, t);
+      });
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+    <h2
+      ref={headingRef}
+      className="max-w-[800px] xl:max-w-[900px] text-[1.95rem] sm:text-[2.65rem] lg:text-[3.15rem] xl:text-[3.55rem] font-normal tracking-[-0.03em] leading-[1.12]"
+    >
+      {STATEMENT_WORDS.map((word, i) => (
+        <React.Fragment key={i}>
+          <span
+            ref={(el) => {
+              wordRefs.current[i] = el;
+            }}
+            style={{ color: mixColor(WORD_BASE, WORD_BASE, 0) }}
+          >
+            {word.w}
+          </span>{" "}
+        </React.Fragment>
+      ))}
+    </h2>
+  );
+}
+
 export default function SecondSection() {
   const [activeId, setActiveId] = useState<string>("center");
 
@@ -321,27 +403,23 @@ export default function SecondSection() {
       {/* --- Middle Editorial Statement & Studio Link --- */}
       <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-7 lg:px-10 xl:px-14 2xl:px-16 pt-14 sm:pt-20 lg:pt-24 pb-10 sm:pb-14">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 lg:gap-12">
-          <h2 className="max-w-[800px] xl:max-w-[900px] text-[1.95rem] sm:text-[2.65rem] lg:text-[3.15rem] xl:text-[3.55rem] font-normal tracking-[-0.03em] leading-[1.12]">
-            <span className="text-zinc-950">
-              We build intelligent digital systems to help ambitious{" "}
-            </span>
-            <span className="text-zinc-400">
-              brands scale and lead their industries.
-            </span>
-          </h2>
+          <ScrollRevealHeading />
 
-          <Link
-            href="/about"
-            className="inline-flex items-center gap-2.5 self-start lg:self-end pb-2 border-b border-zinc-300 hover:border-zinc-950 text-[11px] sm:text-xs font-medium tracking-[0.09em] uppercase text-zinc-900 transition-colors shrink-0 group"
-          >
-            <span
-              aria-hidden="true"
-              className="transition-transform duration-200 group-hover:translate-x-0.5"
+          <div className="inline-flex items-stretch gap-[2px] self-start lg:self-end shadow-xl shrink-0">
+            <Link
+              href="/about"
+              className="px-5 py-2.5 bg-[#020304] text-white text-[11px] sm:text-xs font-medium tracking-wide hover:bg-zinc-900 transition-colors"
             >
-              →
-            </span>
-            <span>About The Studio</span>
-          </Link>
+              About The Studio
+            </Link>
+            <Link
+              href="/about"
+              aria-label="About The Studio"
+              className="w-10 bg-[#020304] text-[#22e5d4] flex items-center justify-center hover:bg-zinc-900 transition-colors"
+            >
+              <EightPointStar className="w-3.5 h-3.5 text-[#22e5d4]" />
+            </Link>
+          </div>
         </div>
       </div>
 

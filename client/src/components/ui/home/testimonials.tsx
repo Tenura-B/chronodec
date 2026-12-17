@@ -65,11 +65,6 @@ export default function TestimonialsSection() {
               <span className="text-[#1a8280]">Teams &amp; Founders.</span>
             </h2>
           </div>
-
-          <span className="inline-flex items-center gap-2 self-start lg:self-end px-3.5 py-1.5 rounded-full border border-zinc-200 bg-zinc-50 text-[11px] font-mono uppercase tracking-[0.12em] text-zinc-600">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#1a8280]" />
-            <span>98% Client Satisfaction</span>
-          </span>
         </div>
 
         {/* --- 2-Card Asymmetric Testimonial & CTA Grid --- */}

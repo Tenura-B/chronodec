@@ -8,11 +8,11 @@ import WorkHero from "@/components/ui/work/work-hero";
 import ContactSection from "@/components/ui/contact/contact-section";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact Us: Get a Free Quote in Kandy, Sri Lanka",
+  title: "Contact Us: Get a Free Project Quote",
   description:
-    "Contact Chronodec IT in Kandy, Sri Lanka to request a quotation for web design, apps, AI automation, ERP or SEO and digital marketing services.",
+    "Contact Chronodec IT, a software company in Sri Lanka working with clients worldwide, to request a quotation for web design, apps, AI automation, ERP or SEO and digital marketing services.",
   path: "/contact",
-  keywords: ["contact IT company Kandy", "request quotation web development Sri Lanka"],
+  keywords: ["contact software company Sri Lanka", "request quotation web development Sri Lanka"],
 });
 
 export default function ContactPage() {
@@ -27,7 +27,7 @@ export default function ContactPage() {
             type: "ContactPage",
             path: "/contact",
             name: "Contact Chronodec IT",
-            description: "Request a quotation or start a project with Chronodec IT in Kandy, Sri Lanka.",
+            description: "Request a quotation or start a project with Chronodec IT.",
           }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
@@ -39,7 +39,7 @@ export default function ContactPage() {
         active="contact"
         title="Let's build something"
         accent="great together."
-        description="Tell us about your idea and the services you need. Our Kandy, Sri Lanka team will reply with a clear plan, a quotation and the next steps for your project."
+        description="Tell us about your idea and the services you need. Our team will reply with a clear plan, a quotation and the next steps for your project."
       />
       <ContactSection />
       <Footer />

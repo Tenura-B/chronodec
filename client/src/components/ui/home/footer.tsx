@@ -9,28 +9,33 @@ const FOOTER_COLUMNS = [
   {
     title: "SERVICES",
     links: [
-      { label: "Web Development", href: "#services" },
-      { label: "Mobile Apps", href: "#services" },
-      { label: "AI & Automation", href: "#services" },
-      { label: "ERP Systems", href: "#services" },
+      { label: "Web Design", href: "/services/web-design" },
+      { label: "Web Development", href: "/services/web-development" },
+      { label: "Mobile Apps", href: "/services/mobile-app-development" },
+      { label: "AI Solutions", href: "/services/ai-solutions" },
+      { label: "AI Agents & Automation", href: "/services/ai-agents-automation" },
+      { label: "ERP Software", href: "/services/erp-software" },
+      { label: "E-Commerce", href: "/services/ecommerce-development" },
+      { label: "SEO & Marketing", href: "/services/digital-marketing-seo" },
     ],
   },
   {
     title: "COMPANY",
     links: [
       { label: "Our story", href: "/about" },
-      { label: "Projects", href: "#projects" },
-      { label: "Products", href: "#products" },
-      { label: "Testimonials", href: "#testimonials" },
+      { label: "Careers", href: "/careers" },
+      { label: "Our work", href: "/work" },
+      { label: "Products", href: "/#products" },
+      { label: "Testimonials", href: "/#testimonials" },
     ],
   },
   {
     title: "CONNECT",
     links: [
-      { label: "Get in touch", href: "#contact" },
-      { label: "FAQ", href: "#faq" },
-      { label: "Privacy", href: "/about" },
-      { label: "Terms", href: "/about" },
+      { label: "Get in touch", href: "/contact" },
+      { label: "FAQ", href: "/#faq" },
+      { label: "Privacy Policy", href: "/privacy-policy" },
+      { label: "Terms & Conditions", href: "/terms-and-conditions" },
     ],
   },
 ];
@@ -173,7 +178,7 @@ export default function Footer() {
             />
             <button
               type="submit"
-              className="shrink-0 inline-flex items-center justify-center gap-1.5 border border-white/40 px-4 py-1.5 text-xs text-white hover:bg-white hover:text-[#020304] transition-colors cursor-pointer"
+              className="shrink-0 inline-flex items-center justify-center gap-1.5 border border-white/25 px-4 py-1.5 text-[11px] sm:text-xs tracking-wide text-white/90 hover:bg-white/10 hover:border-white/45 transition-colors cursor-pointer"
             >
               Contact Us
               <span aria-hidden="true">›</span>
@@ -311,7 +316,10 @@ export default function Footer() {
           <span>
             © <span ref={yearRef}>2026</span> Chronodec IT. All rights reserved.
           </span>
-          <span>Built for teams that ship.</span>
+          <nav aria-label="Legal" className="flex items-center gap-5">
+            <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <Link href="/terms-and-conditions" className="hover:text-white transition-colors">Terms &amp; Conditions</Link>
+          </nav>
         </div>
       </div>
     </footer>

@@ -26,7 +26,7 @@ export function organizationSchema(): Json {
     "@id": ORG_ID,
     name: SITE.name,
     legalName: SITE.legalName,
-    alternateName: ["Chronodec", "Chronodec IT Kandy"],
+    alternateName: ["Chronodec", "Chronodec IT Sri Lanka"],
     url: SITE.url,
     logo: {
       "@type": "ImageObject",
@@ -65,9 +65,8 @@ export function organizationSchema(): Json {
     },
     hasMap: `https://www.google.com/maps/search/?api=1&query=${SITE.geo.latitude},${SITE.geo.longitude}`,
     areaServed: [
-      { "@type": "City", name: "Kandy" },
-      { "@type": "AdministrativeArea", name: "Central Province" },
       { "@type": "Country", name: "Sri Lanka" },
+      { "@type": "Place", name: "Worldwide" },
     ],
     sameAs: SITE.sameAs,
     hasOfferCatalog: {
@@ -137,10 +136,10 @@ export function servicesSchema(): Json {
       serviceType: s.label,
       provider: { "@id": ORG_ID },
       areaServed: [
-        { "@type": "City", name: "Kandy" },
         { "@type": "Country", name: "Sri Lanka" },
+        { "@type": "Place", name: "Worldwide" },
       ],
-      url: absoluteUrl("/about"),
+      url: absoluteUrl(`/services/${s.slug}`),
     })),
   };
 }
@@ -162,5 +161,35 @@ export function webPageSchema(opts: {
     isPartOf: { "@id": WEBSITE_ID },
     about: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
+  };
+}
+
+/** A single Service entity for a /services/[slug] page. */
+export function serviceSchema(opts: { name: string; description: string; path: string }): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: opts.name,
+    serviceType: opts.name,
+    description: opts.description,
+    url: absoluteUrl(opts.path),
+    provider: { "@id": ORG_ID },
+    areaServed: [
+      { "@type": "Country", name: "Sri Lanka" },
+      { "@type": "Place", name: "Worldwide" },
+    ],
+  };
+}
+
+/** FAQPage schema from an arbitrary list of questions (used on service pages). */
+export function faqListSchema(faqs: { question: string; answer: string }[]): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
 }

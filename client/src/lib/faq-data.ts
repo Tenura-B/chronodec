@@ -12,7 +12,7 @@ export const FAQS: FaqItem[] = [
   {
     question: "Where is Chronodec IT located?",
     answer:
-      "Chronodec IT is a digital marketing and IT agency based at 360, Meewathura, Peradeniya, Kandy, Sri Lanka (20564). We work with clients across Kandy, Colombo and the rest of Sri Lanka, as well as international businesses, in person and remotely.",
+      "Chronodec IT is a digital marketing and IT agency based at 360, Meewathura, Peradeniya, Kandy, Sri Lanka (20564). We work with clients across Sri Lanka and with international businesses around the world, both in person and remotely.",
   },
   {
     question: "What services does Chronodec IT offer?",
@@ -35,9 +35,9 @@ export const FAQS: FaqItem[] = [
       "We scope each project together, then offer either a fixed price per milestone or a monthly team engagement, whichever fits your goals.",
   },
   {
-    question: "Do you offer SEO and digital marketing in Kandy?",
+    question: "Do you offer SEO and digital marketing?",
     answer:
-      "Yes. We provide technical SEO, local SEO for Kandy and Sri Lankan businesses, content strategy, paid campaigns and conversion optimisation to bring in qualified traffic and leads.",
+      "Yes. We provide technical SEO, local and international SEO, content strategy, paid campaigns and conversion optimisation to bring in qualified traffic and leads.",
   },
   {
     question: "Do you offer support after launch?",

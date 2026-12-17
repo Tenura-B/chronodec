@@ -105,15 +105,15 @@ export default function ServicesProcess() {
         <div className="mt-16 sm:mt-24 flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
           <div className="inline-flex items-stretch gap-[2px] shadow-xl">
             <Link
-              href="#contact"
-              className="px-6 py-2.5 bg-[#02272c] text-white text-[11px] sm:text-xs font-medium tracking-wide hover:bg-[#065a54] transition-colors"
+              href="/contact"
+              className="px-6 py-2.5 bg-[#020304] text-white text-[11px] sm:text-xs font-medium tracking-wide hover:bg-zinc-900 transition-colors"
             >
               Book a Free Consultation
             </Link>
             <Link
-              href="#contact"
+              href="/contact"
               aria-label="Book a Free Consultation"
-              className="w-10 bg-[#02272c] text-white flex items-center justify-center hover:bg-[#065a54] transition-colors"
+              className="w-10 bg-[#020304] text-white flex items-center justify-center hover:bg-zinc-900 transition-colors"
             >
               <EightPointStar className="w-3.5 h-3.5 text-white" />
             </Link>

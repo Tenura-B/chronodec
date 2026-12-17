@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useCallback } from "react";
+import Link from "next/link";
+import CountUp from "@/components/ui/count-up";
 import { EightPointStar } from "@/components/ui/eight-point-star";
 import SiteNavbar from "@/components/ui/site-navbar";
 
@@ -147,29 +149,29 @@ export default function HeroSection() {
 
             {/* Subtitle */}
             <p className="mt-4 sm:mt-5 xl:mt-6 text-[12.5px] sm:text-[14px] xl:text-[15.5px] 2xl:text-[16.5px] font-light text-white/75 leading-[1.6] max-w-[450px] xl:max-w-[500px]">
-              Chronodec IT is a digital marketing and IT agency in Kandy, Sri Lanka. We turn bold ideas into websites, apps and intelligent software that drive real business growth.
+              Chronodec IT is a software company from Sri Lanka, working with clients worldwide. We turn bold ideas into websites, apps and intelligent software that drive real business growth.
             </p>
 
             {/* Action Buttons Row (preserving existing rectangular & dual-split button styles) */}
             <div className="mt-6 sm:mt-7 xl:mt-8 flex flex-wrap items-center gap-3">
               <div className="inline-flex items-stretch gap-[2px] shadow-xl">
-                <button
-                  type="button"
+                <Link
+                  href="/contact"
                   className="px-6 py-2.5 bg-white text-black text-[11px] sm:text-xs font-medium tracking-wide hover:bg-zinc-200 transition-colors cursor-pointer"
                 >
                   Start a Project
-                </button>
-                <button
-                  type="button"
-                  aria-label="Start a Project Icon"
+                </Link>
+                <Link
+                  href="/contact"
+                  aria-label="Start a Project"
                   className="w-10 bg-white text-black flex items-center justify-center hover:bg-zinc-200 transition-colors cursor-pointer"
                 >
                   <EightPointStar className="w-3.5 h-3.5 text-black" />
-                </button>
+                </Link>
               </div>
 
-              <button
-                type="button"
+              <Link
+                href="/work"
                 className="flex items-center gap-2.5 px-4 py-2.5 border border-white/25 bg-transparent hover:bg-white/10 hover:border-white/45 text-[11px] sm:text-xs tracking-wide text-white/90 transition-colors cursor-pointer"
               >
                 <svg
@@ -180,8 +182,8 @@ export default function HeroSection() {
                 >
                   <path d="M2.5 1.8v8.4L10 6z" />
                 </svg>
-                <span>Watch Our Work</span>
-              </button>
+                <span>View Our Work</span>
+              </Link>
             </div>
 
             {/* Key Metrics Row */}
@@ -191,7 +193,7 @@ export default function HeroSection() {
                   {idx > 0 && <span aria-hidden="true" className="h-7 xl:h-8 w-px bg-white/15" />}
                   <div>
                     <div className="text-lg sm:text-xl xl:text-2xl font-medium tracking-tight text-white/95 leading-none">
-                      {metric.value}
+                      <CountUp value={metric.value} delay={600 + idx * 150} />
                     </div>
                     <div className="mt-1.5 text-[10px] sm:text-[11px] xl:text-xs text-white/55 tracking-wide">
                       {metric.label}
@@ -249,3 +251,4 @@ export default function HeroSection() {
     </section>
   );
 }
+

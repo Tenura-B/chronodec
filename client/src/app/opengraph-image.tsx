@@ -38,10 +38,10 @@ export default function OpengraphImage() {
 
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 78, fontWeight: 600, lineHeight: 1.05, letterSpacing: -2 }}>
-            Digital Marketing &amp; IT Agency
+            Software, Web &amp; AI Company
           </div>
           <div style={{ fontSize: 78, fontWeight: 600, lineHeight: 1.05, letterSpacing: -2, color: "#38d9d0" }}>
-            in Kandy, Sri Lanka
+            from Sri Lanka, for the world
           </div>
           <div style={{ marginTop: 28, fontSize: 30, color: "rgba(255,255,255,0.72)" }}>
             Web · Mobile Apps · AI Automation · ERP · SEO

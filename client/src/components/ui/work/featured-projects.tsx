@@ -166,12 +166,16 @@ export default function FeaturedProjects() {
                     </li>
                   ))}
                 </ul>
+                {project.href !== "#" && (
                 <a
                   href={project.href}
-                  className="mt-8 inline-flex items-center justify-center px-8 py-3 rounded-full border border-[#38d9d0]/40 bg-black/70 hover:bg-black text-sm font-medium text-white transition-colors"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-8 inline-flex items-center justify-center gap-2.5 px-4 py-2.5 border border-white/25 bg-transparent hover:bg-white/10 hover:border-white/45 text-[11px] sm:text-xs tracking-wide text-white/90 transition-colors"
                 >
                   View Site
                 </a>
+                )}
               </div>
             </article>
           ))}

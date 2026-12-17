@@ -13,9 +13,9 @@ export const SITE = {
   legalName: "Chronodec IT",
   /** Public site URL (override with `NEXT_PUBLIC_SITE_URL`). */
   url: (clean(process.env.NEXT_PUBLIC_SITE_URL) ?? "https://chronodec.com").replace(/\/$/, ""),
-  tagline: "Digital Marketing & IT Agency in Kandy, Sri Lanka",
+  tagline: "Software, Web Design & AI Company in Sri Lanka",
   description:
-    "Chronodec IT is a digital marketing and IT agency in Kandy, Sri Lanka. We build websites, mobile apps, AI automation, ERP and e-commerce systems, and grow brands with SEO and digital marketing.",
+    "Sri Lankan software company building modern websites, mobile apps, AI automation, ERP and e-commerce systems for clients in Sri Lanka and worldwide.",
   locale: "en_LK",
   language: "en",
   foundingLocation: "Kandy, Sri Lanka",
@@ -44,12 +44,14 @@ export const SITE = {
   googleSiteVerification: clean(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION),
   bingSiteVerification: clean(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION),
   keywords: [
-    "digital marketing agency Kandy",
-    "IT company Kandy",
-    "software company Kandy",
-    "web design Kandy",
+    "software company Sri Lanka",
+    "top software companies in Sri Lanka",
+    "web design company Sri Lanka",
+    "web development company Sri Lanka",
+    "IT company Sri Lanka",
+    "offshore software development Sri Lanka",
+    "outsource web development Sri Lanka",
     "web development Sri Lanka",
-    "SEO services Kandy",
     "SEO company Sri Lanka",
     "mobile app development Sri Lanka",
     "AI automation Sri Lanka",
@@ -69,10 +71,14 @@ export function absoluteUrl(path = "/") {
 export const SITE_PAGES = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
   { path: "/about", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/services", changeFrequency: "monthly", priority: 0.9 },
   { path: "/work", changeFrequency: "weekly", priority: 0.8 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.7 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/careers", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/terms-and-conditions", changeFrequency: "yearly", priority: 0.3 },
 ] as const;
 
 /** Update this date whenever page content changes meaningfully (used in the sitemap). */
-export const CONTENT_LAST_MODIFIED = "2026-12-05";
+export const CONTENT_LAST_MODIFIED = "2026-12-17";

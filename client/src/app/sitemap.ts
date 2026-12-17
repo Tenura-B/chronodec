@@ -1,11 +1,21 @@
 import type { MetadataRoute } from "next";
 import { CONTENT_LAST_MODIFIED, SITE_PAGES, absoluteUrl } from "@/lib/site";
+import { servicePath } from "@/lib/service-pages";
+import { SERVICE_DETAIL_SLUGS } from "@/lib/service-details";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return SITE_PAGES.map((page) => ({
+  const pages: MetadataRoute.Sitemap = SITE_PAGES.map((page) => ({
     url: absoluteUrl(page.path),
     lastModified: CONTENT_LAST_MODIFIED,
     changeFrequency: page.changeFrequency,
     priority: page.priority,
   }));
+  // Only services that have a published page.
+  const services: MetadataRoute.Sitemap = SERVICE_DETAIL_SLUGS.map((slug) => ({
+    url: absoluteUrl(servicePath(slug)),
+    lastModified: CONTENT_LAST_MODIFIED,
+    changeFrequency: "monthly",
+    priority: 0.9,
+  }));
+  return [...pages, ...services];
 }

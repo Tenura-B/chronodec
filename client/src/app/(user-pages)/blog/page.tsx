@@ -11,7 +11,7 @@ import FeaturedBlogs from "@/components/ui/blog/featured-blogs";
 export const metadata: Metadata = pageMetadata({
   title: "Blog: AI, Web & Digital Marketing Insights",
   description:
-    "Practical articles on AI, web development, SEO and digital marketing from Chronodec IT, a digital agency in Kandy, Sri Lanka.",
+    "Practical articles on AI, web development, SEO and digital marketing from Chronodec IT, a software company in Sri Lanka.",
   path: "/blog",
   keywords: ["digital marketing blog Sri Lanka", "SEO tips Sri Lanka"],
 });
@@ -28,7 +28,7 @@ export default function BlogPage() {
             type: "Blog",
             path: "/blog",
             name: "Chronodec IT Blog",
-            description: "Insights on AI, software, design and digital growth from the Chronodec IT team in Kandy.",
+            description: "Insights on AI, software, design and digital growth from the Chronodec IT team in Sri Lanka.",
           }),
           breadcrumbSchema([
             { name: "Home", path: "/" },

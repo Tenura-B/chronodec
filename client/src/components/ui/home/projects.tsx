@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import CountUp from "@/components/ui/count-up";
 import { EightPointStar } from "@/components/ui/eight-point-star";
 
 interface ProjectBentoImage {
@@ -176,19 +177,10 @@ export default function ProjectsSection() {
               }}
             />
 
-            {/* Top Tag */}
-            <div className="relative z-10 flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#22e5d4]/45 bg-[#22e5d4]/12 text-[10.5px] font-mono uppercase tracking-[0.12em] text-[#22e5d4]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#22e5d4]" />
-                <span>Verified Impact</span>
-              </span>
-              <EightPointStar className="w-4 h-4 text-[#22e5d4]" />
-            </div>
-
             {/* Hero Center Metric */}
             <div className="relative z-10 my-auto py-4 text-center">
               <div className="text-5xl sm:text-6xl xl:text-[4.25rem] font-medium tracking-[-0.04em] leading-none bg-gradient-to-b from-white via-white to-[#22e5d4] bg-clip-text text-transparent">
-                100+
+                <CountUp value="100+" />
               </div>
               <p className="mt-2.5 text-sm sm:text-base font-medium text-white/90 tracking-tight">
                 Digital &amp; Software Solutions Delivered
@@ -200,13 +192,13 @@ export default function ProjectsSection() {
 
             {/* Bottom Secondary Metrics */}
             <div className="relative z-10 grid grid-cols-2 gap-3 pt-4 border-t border-white/10">
-              {SECONDARY_METRICS.map((metric) => (
+              {SECONDARY_METRICS.map((metric, idx) => (
                 <div
                   key={metric.label}
                   className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-center"
                 >
                   <div className="text-lg sm:text-xl font-medium text-white leading-none">
-                    {metric.value}
+                    <CountUp value={metric.value} delay={200 + idx * 150} />
                   </div>
                   <div className="mt-1 text-[10px] tracking-wide text-white/55">
                     {metric.label}

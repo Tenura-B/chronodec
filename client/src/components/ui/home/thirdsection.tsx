@@ -51,17 +51,17 @@ export default function ThirdSection() {
       className="relative w-full bg-[#020304] text-white overflow-hidden border-t border-white/[0.08]"
       style={{ fontFamily: "var(--font-geist-sans), Inter, system-ui, sans-serif" }}
     >
-      {/* --- Full-Width Chronodeck Recolored Reference Artwork --- */}
+      {/* --- Full-Width Chronodec Recolored Reference Artwork --- */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/images/benefits-backdrop.webp"
-        alt="Chronodeck precision engineering showcase"
+        alt="Chronodec precision engineering showcase"
         loading="lazy"
         decoding="async"
         className="absolute inset-0 w-full h-full object-cover object-[22%_center] lg:object-center opacity-95"
       />
 
-      {/* --- Chronodeck Teal / Blue / Violet Atmospheric Gradient Layer --- */}
+      {/* --- Chronodec Teal / Blue / Violet Atmospheric Gradient Layer --- */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -97,7 +97,7 @@ export default function ThirdSection() {
             href="/about"
             className="text-xs sm:text-sm font-semibold tracking-[0.08em] uppercase text-white hover:opacity-85 transition-opacity"
           >
-            [ CHRONO<span className="text-[#22e5d4]">DECK</span> ]
+            [ CHRONO<span className="text-[#22e5d4]">DEC</span> ]
           </Link>
         </div>
 
@@ -123,7 +123,7 @@ export default function ThirdSection() {
             <div className="lg:col-span-8 lg:px-5">
               <div className="pb-4 mb-5 border-b border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <p className="text-sm sm:text-base lg:text-lg font-normal text-white/90 tracking-[-0.01em]">
-                  4 built-in advantages powering every Chronodeck delivery
+                  4 built-in advantages powering every Chronodec delivery
                 </p>
                 <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#22e5d4]">
                   98% Client Satisfaction

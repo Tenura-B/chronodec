@@ -68,7 +68,7 @@ export default function BlogLatest() {
 
           <Link
             href={`/blog#${post.slug}`}
-            className="mt-7 self-start inline-flex items-center gap-2 px-7 py-3 rounded-full border border-[#38d9d0]/40 bg-black/70 hover:bg-black text-sm font-medium text-white transition-colors"
+            className="mt-7 self-start inline-flex items-center gap-2.5 px-4 py-2.5 border border-white/25 bg-transparent hover:bg-white/10 hover:border-white/45 text-[11px] sm:text-xs tracking-wide text-white/90 transition-colors"
           >
             Read article
             <span aria-hidden="true">→</span>

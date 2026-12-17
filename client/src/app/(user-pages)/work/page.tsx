@@ -10,9 +10,9 @@ import FeaturedProjects from "@/components/ui/work/featured-projects";
 export const metadata: Metadata = pageMetadata({
   title: "Our Work: Websites, Apps & Marketing Projects",
   description:
-    "Explore websites, SaaS platforms, mobile apps and e-commerce projects delivered by Chronodec IT, a Kandy, Sri Lanka digital marketing and software agency.",
+    "Explore websites, SaaS platforms, mobile apps and e-commerce projects delivered by Chronodec IT, a software and web design company in Sri Lanka.",
   path: "/work",
-  keywords: ["web design portfolio Sri Lanka", "software projects Kandy"],
+  keywords: ["web design portfolio Sri Lanka", "software projects Sri Lanka"],
 });
 
 export default function WorkPage() {

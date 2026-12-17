@@ -12,11 +12,11 @@ import Pricing from "@/components/ui/services/pricing";
 import FaqSection from "@/components/ui/home/faq";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About Our Kandy IT & Digital Marketing Agency",
+  title: "About Chronodec IT, a Software Company in Sri Lanka",
   description:
-    "Meet Chronodec IT, a Kandy-based digital marketing and IT agency. Web design, web and mobile development, AI automation, ERP, e-commerce and SEO for businesses in Sri Lanka.",
+    "Meet Chronodec IT, a Sri Lankan software company. Modern web design, web and mobile development, AI automation, ERP, e-commerce and SEO for businesses in Sri Lanka and worldwide.",
   path: "/about",
-  keywords: ["about Chronodec IT", "IT agency Kandy", "digital agency Sri Lanka"],
+  keywords: ["about Chronodec IT", "software company Sri Lanka", "IT company Sri Lanka"],
 });
 
 export default function AboutPage() {
@@ -32,7 +32,7 @@ export default function AboutPage() {
             path: "/about",
             name: "About Chronodec IT",
             description:
-              "Chronodec IT is a Kandy-based digital marketing and IT agency serving Sri Lanka and international clients.",
+              "Chronodec IT is a Sri Lankan software company serving clients in Sri Lanka and internationally.",
           }),
           breadcrumbSchema([
             { name: "Home", path: "/" },

@@ -1,13 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { SERVICES as SERVICES_MENU, SERVICE_ICON_PATHS } from "@/lib/services";
 
 // Set to true to bring back the Services mega dropdown (and its arrow).
-const SHOW_SERVICES_MENU = false;
+const SHOW_SERVICES_MENU = true;
 
-export type NavbarPage = "home" | "about" | "work" | "blog" | "contact";
+export type NavbarPage = "home" | "about" | "services" | "work" | "blog" | "careers" | "contact" | "none";
 
 interface SiteNavbarProps {
   active: NavbarPage;
@@ -16,14 +16,54 @@ interface SiteNavbarProps {
 }
 
 export default function SiteNavbar({ active, className = "" }: SiteNavbarProps) {
-  const [servicesOpen, setServicesOpen] = useState(false);
+  // Open while hovered, or pinned open by clicking the arrow (works on touch screens too).
+  const [servicesHover, setServicesHover] = useState(false);
+  const [servicesPinned, setServicesPinned] = useState(false);
+  const servicesOpen = servicesHover || servicesPinned;
+  const setServicesOpen = (open: boolean) => {
+    setServicesHover(open);
+    if (!open) setServicesPinned(false);
+  };
+  const servicesRef = useRef<HTMLDivElement>(null);
+
+  // Hover intent: a short grace period lets the cursor travel from "Services" down into the
+  // dropdown without it closing; leaving the dropdown (or the link) closes it after the delay.
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cancelClose = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = null;
+  };
+  const openServices = () => {
+    cancelClose();
+    setServicesHover(true);
+  };
+  const scheduleClose = () => {
+    cancelClose();
+    closeTimer.current = setTimeout(() => {
+      setServicesHover(false);
+      setServicesPinned(false);
+    }, 180);
+  };
+  useEffect(() => cancelClose, []);
+
+  // Close the pinned dropdown on an outside click.
+  useEffect(() => {
+    if (!servicesPinned) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (!servicesRef.current?.contains(e.target as Node)) setServicesPinned(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [servicesPinned]);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(active === "services");
 
   const MOBILE_LINKS: { label: string; href: string; page?: NavbarPage }[] = [
     { label: "Home", href: "/", page: "home" },
     { label: "About", href: "/about", page: "about" },
     { label: "Our Work", href: "/work", page: "work" },
     { label: "Blog", href: "/blog", page: "blog" },
+    { label: "Careers", href: "/careers", page: "careers" },
     { label: "Contact", href: "/contact", page: "contact" },
   ];
 
@@ -63,43 +103,59 @@ export default function SiteNavbar({ active, className = "" }: SiteNavbarProps) 
                   <span>Home</span>
                   {underline("home")}
                 </Link>
+                <Link href="/about" className={linkClass("about")}>
+                  <span>About</span>
+                  {underline("about")}
+                </Link>
                 <div
-                  onMouseEnter={() => setServicesOpen(true)}
-                  onMouseLeave={() => setServicesOpen(false)}
+                  ref={servicesRef}
+                  className="flex items-center gap-1"
+                  onMouseEnter={openServices}
+                  onMouseLeave={scheduleClose}
                   onKeyDown={(e) => {
                     if (e.key === "Escape") setServicesOpen(false);
                   }}
                 >
                   <Link
-                    href="/about"
-                    aria-haspopup="true"
-                    aria-expanded={servicesOpen}
-                    onFocus={() => setServicesOpen(true)}
-                    className={`${linkClass("about")} flex items-center gap-1 cursor-pointer ${
-                      servicesOpen ? "text-white" : ""
-                    }`}
+                    href="/services"
+                    onClick={() => setServicesOpen(false)}
+                    className={`${linkClass("services")} cursor-pointer ${servicesOpen ? "text-white" : ""}`}
                   >
-                    <span>About</span>
-                    {SHOW_SERVICES_MENU && (
+                    <span>Services</span>
+                    {underline("services")}
+                  </Link>
+                  {SHOW_SERVICES_MENU && (
+                    <button
+                      type="button"
+                      aria-label={servicesOpen ? "Close services menu" : "Open services menu"}
+                      aria-haspopup="true"
+                      aria-expanded={servicesOpen}
+                      aria-controls="services-menu"
+                      onClick={() => {
+                        if (servicesPinned) setServicesOpen(false);
+                        else setServicesPinned(true);
+                      }}
+                      className="-m-1.5 p-1.5 rounded cursor-pointer text-white/60 hover:text-white transition-colors"
+                    >
                     <svg
                       viewBox="0 0 12 12"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="1.4"
-                      className={`w-2.5 h-2.5 text-white/60 transition-transform duration-200 ${
+                      className={`w-2.5 h-2.5 transition-transform duration-200 ${
                         servicesOpen ? "rotate-180" : ""
                       }`}
                       aria-hidden="true"
                     >
                       <path strokeLinecap="round" strokeLinejoin="round" d="M3 4.5l3 3 3-3" />
                     </svg>
-                    )}
-                    {underline("about")}
-                  </Link>
+                    </button>
+                  )}
 
                   {/* Services mega dropdown (pt-3 bridges the hover gap) */}
                   {SHOW_SERVICES_MENU && (
                   <div
+                    id="services-menu"
                     className={`absolute left-1/2 top-full z-40 w-[min(92vw,760px)] -translate-x-1/2 pt-3 transition-all duration-200 ${
                       servicesOpen
                         ? "opacity-100 translate-y-0 pointer-events-auto"
@@ -127,7 +183,7 @@ export default function SiteNavbar({ active, className = "" }: SiteNavbarProps) 
                               </p>
                             </div>
                             <Link
-                              href="/about"
+                              href="/services"
                               onClick={() => setServicesOpen(false)}
                               aria-label="View all services"
                               className="w-8 h-8 rounded-full bg-[#0fa89a] hover:bg-[#12c0b0] text-white flex items-center justify-center shrink-0 transition-colors"
@@ -142,7 +198,7 @@ export default function SiteNavbar({ active, className = "" }: SiteNavbarProps) 
                             {SERVICES_MENU.map((service) => (
                               <li key={service.label}>
                                 <Link
-                                  href="/about"
+                                  href={`/services/${service.slug}`}
                                   onClick={() => setServicesOpen(false)}
                                   className="flex items-center gap-3 text-[12.5px] font-normal tracking-normal text-white hover:text-[#5eead4] transition-colors"
                                 >
@@ -190,9 +246,9 @@ export default function SiteNavbar({ active, className = "" }: SiteNavbarProps) 
                             </p>
                           </div>
                           <Link
-                            href="/about"
+                            href="/contact"
                             onClick={() => setServicesOpen(false)}
-                            className="relative self-start rounded-full bg-[#0fa89a] hover:bg-[#12c0b0] px-4 py-2 text-[12.5px] font-medium text-white tracking-normal transition-colors"
+                            className="relative self-start px-5 py-2.5 bg-white text-black text-[11px] sm:text-xs font-medium tracking-wide hover:bg-zinc-200 transition-colors"
                           >
                             Find out more
                           </Link>
@@ -209,6 +265,10 @@ export default function SiteNavbar({ active, className = "" }: SiteNavbarProps) 
                 <Link href="/blog" className={linkClass("blog")}>
                   <span>Blog</span>
                   {underline("blog")}
+                </Link>
+                <Link href="/careers" className={linkClass("careers")}>
+                  <span>Careers</span>
+                  {underline("careers")}
                 </Link>
               </nav>
   
@@ -268,7 +328,7 @@ export default function SiteNavbar({ active, className = "" }: SiteNavbarProps) 
                 }`}
               >
                 <nav aria-label="Mobile">
-                  <ul className="flex flex-col">
+                  <ul className="flex flex-col max-h-[70vh] overflow-y-auto">
                     {MOBILE_LINKS.map((item) => {
                       const isActive = item.page === active;
                       return (
@@ -289,6 +349,50 @@ export default function SiteNavbar({ active, className = "" }: SiteNavbarProps) 
                               <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#38d9d0]" />
                             )}
                           </Link>
+                          {item.page === "about" && (
+                            <div>
+                              <button
+                                type="button"
+                                onClick={() => setMobileServicesOpen((v) => !v)}
+                                aria-expanded={mobileServicesOpen}
+                                tabIndex={mobileOpen ? 0 : -1}
+                                className={`w-full flex items-center justify-between rounded-xl px-4 py-3 text-[15px] transition-colors cursor-pointer ${
+                                  active === "services"
+                                    ? "bg-white/[0.07] text-white"
+                                    : "text-white/75 hover:bg-white/[0.05] hover:text-white"
+                                }`}
+                              >
+                                <span>Services</span>
+                                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.4" className={`w-3 h-3 transition-transform ${mobileServicesOpen ? "rotate-180" : ""}`} aria-hidden="true">
+                                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 4.5l3 3 3-3" />
+                                </svg>
+                              </button>
+                              {mobileServicesOpen && (
+                                <ul className="ml-4 mb-1 border-l border-white/10 pl-2">
+                                  <li>
+                                    <Link href="/services" onClick={() => setMobileOpen(false)} tabIndex={mobileOpen ? 0 : -1} className="block rounded-lg px-3 py-2 text-[13.5px] text-[#38d9d0] hover:bg-white/[0.05]">
+                                      All services
+                                    </Link>
+                                  </li>
+                                  {SERVICES_MENU.map((service) => (
+                                    <li key={service.slug}>
+                                      <Link
+                                        href={`/services/${service.slug}`}
+                                        onClick={() => setMobileOpen(false)}
+                                        tabIndex={mobileOpen ? 0 : -1}
+                                        className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13.5px] text-white/70 hover:bg-white/[0.05] hover:text-white"
+                                      >
+                                        <svg viewBox="0 0 20 20" fill="none" stroke="#2dd4bf" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 shrink-0" aria-hidden="true">
+                                          <path d={SERVICE_ICON_PATHS[service.icon]} />
+                                        </svg>
+                                        {service.label}
+                                      </Link>
+                                    </li>
+                                  ))}
+                                </ul>
+                              )}
+                            </div>
+                          )}
                         </li>
                       );
                     })}
@@ -298,7 +402,7 @@ export default function SiteNavbar({ active, className = "" }: SiteNavbarProps) 
                   href="/contact"
                   onClick={() => setMobileOpen(false)}
                   tabIndex={mobileOpen ? 0 : -1}
-                  className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-[13px] font-medium text-black hover:bg-zinc-200 transition-colors"
+                  className="mt-2 flex items-center justify-center gap-2 px-6 py-2.5 bg-white text-black text-[11px] sm:text-xs font-medium tracking-wide hover:bg-zinc-200 transition-colors"
                 >
                   <span>Let&apos;s Talk</span>
                   <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-3 h-3" aria-hidden="true">

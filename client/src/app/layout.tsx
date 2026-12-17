@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import SmoothScroll from "@/components/smooth-scroll";
 import JsonLd from "@/components/seo/json-ld";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 import { SITE } from "@/lib/site";
@@ -65,13 +66,13 @@ export const metadata: Metadata = {
     google: SITE.googleSiteVerification,
     other: SITE.bingSiteVerification ? { "msvalidate.01": SITE.bingSiteVerification } : undefined,
   },
-  // GEO: local-search hints for Kandy, Sri Lanka
+  // GEO: location hints (Sri Lanka-based, serving clients worldwide)
   other: {
     "geo.region": "LK-2",
-    "geo.placename": "Kandy",
+    "geo.placename": "Sri Lanka",
     "geo.position": `${SITE.geo.latitude};${SITE.geo.longitude}`,
     ICBM: `${SITE.geo.latitude}, ${SITE.geo.longitude}`,
-    "content-language": "en-LK",
+    "content-language": "en",
   },
 };
 
@@ -83,6 +84,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
+        <SmoothScroll />
         {children}
       </body>
     </html>

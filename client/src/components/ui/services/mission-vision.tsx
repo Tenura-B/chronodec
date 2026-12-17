@@ -1,4 +1,5 @@
 import React from "react";
+import CountUp from "@/components/ui/count-up";
 
 // Same green brand gradient as the FAQ cards, testimonials CTA and contact card.
 const BRAND_GRADIENT =
@@ -35,7 +36,7 @@ const STATS = [
 function MissionCard({ block }: { block: (typeof BLOCKS)[number] }) {
   return (
     <article
-      className="relative overflow-hidden rounded-[28px] border border-[#02272c]/40 p-6 sm:p-7 flex flex-col text-white shadow-[0_24px_60px_-28px_rgba(2,39,44,0.7)]"
+      className="group relative overflow-hidden rounded-[28px] border border-[#02272c]/40 p-6 sm:p-7 flex flex-col text-white shadow-[0_24px_60px_-28px_rgba(2,39,44,0.7)]"
       style={{ backgroundImage: BRAND_GRADIENT }}
     >
       <span
@@ -52,9 +53,20 @@ function MissionCard({ block }: { block: (typeof BLOCKS)[number] }) {
         </span>
         <span
           aria-hidden="true"
-          className="w-9 h-9 rounded-full bg-white text-[#065a54] flex items-center justify-center text-sm"
+          className="relative w-11 h-11 rounded-full p-[1px] bg-gradient-to-br from-white/70 via-white/15 to-[#22e5d4]/60 shadow-[0_10px_30px_-8px_rgba(34,229,212,0.55)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
         >
-          ↗
+          <span className="relative flex w-full h-full items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-white to-[#d9f7f3] text-[#065a54] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),inset_0_-6px_12px_rgba(6,90,84,0.12)]">
+            <span className="absolute inset-0 flex items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-6 group-hover:-translate-y-6">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+                <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
+              </svg>
+            </span>
+            <span className="absolute inset-0 flex items-center justify-center -translate-x-6 translate-y-6 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-hover:translate-y-0">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+                <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
+              </svg>
+            </span>
+          </span>
         </span>
       </div>
 
@@ -141,7 +153,7 @@ export default function MissionVision() {
                 className={`px-4 ${i > 0 ? "sm:border-l sm:border-zinc-200" : ""}`}
               >
                 <dd className="text-[1.9rem] sm:text-[2.3rem] font-medium tracking-tight text-[#1a8280]">
-                  {stat.value}
+                  <CountUp value={stat.value} delay={i * 150} />
                 </dd>
                 <dt className="mt-1 text-xs sm:text-[13px] text-zinc-500">{stat.label}</dt>
               </div>

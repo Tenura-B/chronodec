@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { EightPointStar } from "@/components/ui/eight-point-star";
+import CountUp from "@/components/ui/count-up";
 import SiteNavbar from "@/components/ui/site-navbar";
 import { HERO_BACKGROUND_COLOR, HERO_BACKGROUND_IMAGE } from "@/lib/hero-background";
 
@@ -39,12 +40,12 @@ export default function ServicesHero() {
         {/* Centered title + description */}
         <div className="mt-8 sm:mt-10 lg:mt-8 flex flex-col items-center text-center">
           <h1 className="max-w-[860px] text-balance text-[2.1rem] sm:text-[3.1rem] lg:text-[3.3rem] xl:text-[3.6rem] font-light tracking-[-0.025em] leading-[1.08] text-white/95">
-            Kandy&apos;s digital agency{" "}
+            A digital agency{" "}
             <span className="text-[#38d9d0]">built around your growth.</span>
           </h1>
 
           <p className="mt-4 sm:mt-5 max-w-[620px] text-[13px] sm:text-[15px] font-light leading-[1.7] text-white/70">
-            Chronodec IT is a digital marketing and IT agency in Kandy, Sri Lanka.
+            Chronodec IT is a digital marketing and IT agency.
             We specialise in web and mobile development, AI automation, ERP
             systems and SEO, backed by strategy and thoughtful design to help
             your business scale and connect with its audience.
@@ -54,13 +55,13 @@ export default function ServicesHero() {
             {/* Dual-split primary button (same as the home hero) */}
             <div className="inline-flex items-stretch gap-[2px] shadow-xl">
               <Link
-                href="#contact"
+                href="/contact"
                 className="px-6 py-2.5 bg-white text-black text-[11px] sm:text-xs font-medium tracking-wide hover:bg-zinc-200 transition-colors"
               >
                 Start a Project
               </Link>
               <Link
-                href="#contact"
+                href="/contact"
                 aria-label="Start a Project"
                 className="w-10 bg-white text-black flex items-center justify-center hover:bg-zinc-200 transition-colors"
               >
@@ -70,7 +71,7 @@ export default function ServicesHero() {
 
             {/* Outlined secondary button with icon (same as the home hero) */}
             <Link
-              href="/#our-work"
+              href="/work"
               className="flex items-center gap-2.5 px-4 py-2.5 border border-white/25 bg-transparent hover:bg-white/10 hover:border-white/45 text-[11px] sm:text-xs tracking-wide text-white/90 transition-colors"
             >
               <svg viewBox="0 0 12 12" fill="currentColor" className="w-2.5 h-2.5 text-white/85" aria-hidden="true">
@@ -124,7 +125,7 @@ export default function ServicesHero() {
             </h3>
 
             <div className="text-[3rem] sm:text-[3.4rem] font-semibold tracking-[-0.03em] leading-none text-white">
-              100+
+              <CountUp value="100+" />
             </div>
 
             <div className="flex items-center">

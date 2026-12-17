@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import { EightPointStar } from "@/components/ui/eight-point-star";
 
-interface PartnerLogo {
+export interface PartnerLogo {
   name: string;
   mark: React.ReactNode;
 }
@@ -83,8 +83,8 @@ const THEME = {
   },
 } as const;
 
-function LogoTrack({ theme, ariaHidden = false }: { theme: LogoStripTheme; ariaHidden?: boolean }) {
-  const logos = [...PARTNER_LOGOS, ...PARTNER_LOGOS];
+function LogoTrack({ theme, items, ariaHidden = false }: { theme: LogoStripTheme; items: PartnerLogo[]; ariaHidden?: boolean }) {
+  const logos = [...items, ...items];
 
   return (
     <div
@@ -108,10 +108,14 @@ function LogoTrack({ theme, ariaHidden = false }: { theme: LogoStripTheme; ariaH
 
 function PartnerLogoMarquee({
   theme,
+  items,
   speedPxPerSec = 55,
+  fades = true,
 }: {
   theme: LogoStripTheme;
+  items: PartnerLogo[];
   speedPxPerSec?: number;
+  fades?: boolean;
 }) {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const isPausedRef = useRef(false);
@@ -155,25 +159,42 @@ function PartnerLogoMarquee({
         isPausedRef.current = false;
       }}
     >
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-20 z-10 bg-gradient-to-r ${t.fadeFrom} ${t.fadeTo}`}
-      />
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-20 z-10 bg-gradient-to-l ${t.fadeFrom} ${t.fadeTo}`}
-      />
+      {fades && (
+        <>
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-20 z-10 bg-gradient-to-r ${t.fadeFrom} ${t.fadeTo}`}
+          />
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-20 z-10 bg-gradient-to-l ${t.fadeFrom} ${t.fadeTo}`}
+          />
+        </>
+      )}
 
       <div ref={trackRef} className="flex w-max will-change-transform">
-        <LogoTrack theme={theme} />
-        <LogoTrack theme={theme} ariaHidden />
+        <LogoTrack theme={theme} items={items} />
+        <LogoTrack theme={theme} items={items} ariaHidden />
       </div>
     </div>
   );
 }
 
 /** Star + milestone text on the left, infinite logo carousel on the right. */
-export default function PartnerLogoStrip({ theme = "light" }: { theme?: LogoStripTheme }) {
+export default function PartnerLogoStrip({
+  theme = "light",
+  items = PARTNER_LOGOS,
+  caption,
+  fades = true,
+}: {
+  theme?: LogoStripTheme;
+  /** Items to scroll; defaults to the partner logos. */
+  items?: PartnerLogo[];
+  /** Text beside the star; defaults to the "100+ solutions" line. */
+  caption?: React.ReactNode;
+  /** Solid-colour edge fades; turn off over gradient backgrounds. */
+  fades?: boolean;
+}) {
   const t = THEME[theme];
 
   return (
@@ -184,13 +205,17 @@ export default function PartnerLogoStrip({ theme = "light" }: { theme?: LogoStri
           <p
             className={`text-xs sm:text-[13px] lg:text-sm font-medium tracking-[0.05em] uppercase leading-[1.4] max-w-[290px] sm:max-w-[330px] ${t.text}`}
           >
-            WE&apos;VE DELIVERED 100+ DIGITAL
-            <br />
-            AND SOFTWARE SOLUTIONS.
+            {caption ?? (
+              <>
+                WE&apos;VE DELIVERED 100+ DIGITAL
+                <br />
+                AND SOFTWARE SOLUTIONS.
+              </>
+            )}
           </p>
         </div>
 
-        <PartnerLogoMarquee theme={theme} speedPxPerSec={55} />
+        <PartnerLogoMarquee theme={theme} items={items} speedPxPerSec={55} fades={fades} />
       </div>
     </div>
   );

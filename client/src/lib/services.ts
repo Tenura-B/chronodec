@@ -23,6 +23,8 @@ export const SERVICE_ICON_PATHS: Record<ServiceIconName, string> = {
 
 export interface ServiceItem {
   label: string;
+  /** URL slug: page lives at /services/<slug>. */
+  slug: string;
   icon: ServiceIconName;
   description: string;
 }
@@ -31,48 +33,56 @@ export interface ServiceItem {
 export const SERVICES: ServiceItem[] = [
   {
     label: "Web Design",
+    slug: "web-design",
     icon: "design",
     description:
       "Modern, conversion-focused interfaces that make your brand look sharp on every screen.",
   },
   {
     label: "Web Development",
+    slug: "web-development",
     icon: "code",
     description:
       "Fast, secure and scalable websites and web apps engineered with clean, maintainable code.",
   },
   {
     label: "Mobile App Development",
+    slug: "mobile-app-development",
     icon: "mobile",
     description:
       "Smooth, intuitive iOS and Android apps that keep your customers engaged.",
   },
   {
     label: "AI-Driven Solutions",
+    slug: "ai-solutions",
     icon: "ai",
     description:
       "Practical AI features, from smart search to predictions, that add real value to your product.",
   },
   {
     label: "AI Agents & Automation",
+    slug: "ai-agents-automation",
     icon: "agent",
     description:
       "Custom agents and workflows that take repetitive work off your team's plate.",
   },
   {
     label: "ERP Software",
+    slug: "erp-software",
     icon: "erp",
     description:
       "Unified systems for inventory, finance, HR and operations, tailored to how you work.",
   },
   {
     label: "ERP & E-Commerce",
+    slug: "ecommerce-development",
     icon: "cart",
     description:
       "Online stores connected to your back office, with live stock, orders and fulfilment.",
   },
   {
     label: "Digital Marketing & SEO",
+    slug: "digital-marketing-seo",
     icon: "marketing",
     description:
       "Search-first strategy and campaigns that bring in qualified traffic and leads.",

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { EightPointStar } from "@/components/ui/eight-point-star";
 import { FAQS } from "@/lib/faq-data";
 
 const BRAND_GRADIENT =
@@ -10,7 +11,15 @@ const BRAND_GRADIENT =
 const SOFT_GLASS_GRADIENT =
   "linear-gradient(145deg, rgba(15, 138, 110, 0.16) 0%, rgba(255, 255, 255, 0.78) 48%, rgba(255, 255, 255, 0.92) 100%)";
 
-export default function FaqSection() {
+export default function FaqSection({
+  items = FAQS,
+  heading,
+}: {
+  /** Questions to show; defaults to the general site FAQ. */
+  items?: { question: string; answer: string }[];
+  /** Optional replacement for the headline. */
+  heading?: React.ReactNode;
+} = {}) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
@@ -19,11 +28,15 @@ export default function FaqSection() {
       className="relative w-full bg-white text-zinc-950 overflow-hidden py-16 sm:py-20 lg:py-24"
       style={{ fontFamily: "var(--font-geist-sans), Inter, system-ui, sans-serif" }}
     >
-      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-7 lg:px-10 xl:px-14">
+      <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-7 lg:px-10 xl:px-14 2xl:px-16">
         {/* --- Quote Headline --- */}
         <h2 className="max-w-[1000px] text-[2.1rem] sm:text-[3rem] lg:text-[3.75rem] xl:text-[4.4rem] font-medium tracking-[-0.03em] leading-[1.05] text-zinc-950">
-          Clear answers to help you{" "}
-          <span className="text-[#1a8280]">build with confidence.</span>
+          {heading ?? (
+            <>
+              Clear answers to help you{" "}
+              <span className="text-[#1a8280]">build with confidence.</span>
+            </>
+          )}
         </h2>
 
         {/* --- Contact Card + Accordion --- */}
@@ -66,17 +79,26 @@ export default function FaqSection() {
               and support for your project needs.
             </p>
 
-            <Link
-              href="/about"
-              className="relative z-10 mt-1 w-full max-w-[280px] rounded-full bg-white py-3 text-sm font-medium text-[#02272c] text-center hover:bg-zinc-100 transition-colors"
-            >
-              Direct Mail
-            </Link>
+            <div className="relative z-10 mt-1 inline-flex items-stretch gap-[2px] shadow-xl">
+              <Link
+                href="/contact"
+                className="px-6 py-2.5 bg-white text-black text-[11px] sm:text-xs font-medium tracking-wide hover:bg-zinc-200 transition-colors"
+              >
+                Direct Mail
+              </Link>
+              <Link
+                href="/contact"
+                aria-label="Direct Mail"
+                className="w-10 bg-white text-black flex items-center justify-center hover:bg-zinc-200 transition-colors"
+              >
+                <EightPointStar className="w-3.5 h-3.5 text-black" />
+              </Link>
+            </div>
           </div>
 
           {/* Right Accordion Cards */}
           <ul className="lg:col-span-8 flex flex-col gap-3 sm:gap-4">
-            {FAQS.map((item, index) => {
+            {items.map((item, index) => {
               const isActive = index === activeIndex;
               return (
                 <li
@@ -119,11 +141,13 @@ export default function FaqSection() {
                     </svg>
                   </button>
 
-                  {isActive && (
-                    <p className="px-5 sm:px-7 pb-5 sm:pb-6 -mt-1 text-sm sm:text-base leading-relaxed text-white/85 max-w-[760px]">
-                      {item.answer}
-                    </p>
-                  )}
+                  {/* Always in the HTML so search engines can read every answer */}
+                  <p
+                    hidden={!isActive}
+                    className="px-5 sm:px-7 pb-5 sm:pb-6 -mt-1 text-sm sm:text-base leading-relaxed text-white/85 max-w-[760px]"
+                  >
+                    {item.answer}
+                  </p>
                 </li>
               );
             })}
