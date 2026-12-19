@@ -33,11 +33,12 @@ export const SITE = {
   phone: clean(process.env.NEXT_PUBLIC_CONTACT_PHONE) ?? "+94776548782",
   phoneDisplay: "077 654 8782",
   whatsapp: "https://wa.me/94776548782",
-  facebook: "https://www.facebook.com/share/1KGgJEWj85/",
+  facebook: "https://www.facebook.com/profile.php?id=61591494848871",
   instagram: "https://www.instagram.com/chronodec/",
+  linkedin: "https://www.linkedin.com/in/chronodecit/",
   fullAddress: "360, Meewathura, Peradeniya, Kandy, Sri Lanka, 20564",
   /** Comma-separated profile URLs (Facebook, LinkedIn, Instagram, X, YouTube, Google Business Profile). */
-  sameAs: (clean(process.env.NEXT_PUBLIC_SOCIAL_LINKS) ?? "https://www.facebook.com/share/1KGgJEWj85/,https://www.instagram.com/chronodec/")
+  sameAs: (clean(process.env.NEXT_PUBLIC_SOCIAL_LINKS) ?? "https://www.facebook.com/profile.php?id=61591494848871,https://www.instagram.com/chronodec/,https://www.linkedin.com/in/chronodecit/")
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean),
@@ -81,4 +82,4 @@ export const SITE_PAGES = [
 ] as const;
 
 /** Update this date whenever page content changes meaningfully (used in the sitemap). */
-export const CONTENT_LAST_MODIFIED = "2026-12-17";
+export const CONTENT_LAST_MODIFIED = "2026-12-19";

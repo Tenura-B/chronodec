@@ -7,6 +7,11 @@ const nextConfig: NextConfig = {
   // Optional: build into another folder (e.g. to test a build while `next dev` is running).
   distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    // 75 is the default; 90 keeps project screenshots crisp.
+    qualities: [75, 90],
+  },
   compress: true,
   async headers() {
     return [

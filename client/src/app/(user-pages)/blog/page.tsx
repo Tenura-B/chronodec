@@ -7,13 +7,14 @@ import Footer from "@/components/ui/home/footer";
 import WorkHero from "@/components/ui/work/work-hero";
 import BlogLatest from "@/components/ui/blog/blog-latest";
 import FeaturedBlogs from "@/components/ui/blog/featured-blogs";
+import FaqSection from "@/components/ui/home/faq";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Blog: AI, Web & Digital Marketing Insights",
+  title: "Blog: Web Development, AI, Mobile & SEO Insights",
   description:
-    "Practical articles on AI, web development, SEO and digital marketing from Chronodec IT, a software company in Sri Lanka.",
+    "Technical guides on Next.js, AI chatbots, Flutter vs React Native and SEO from Chronodec IT, a software company in Sri Lanka.",
   path: "/blog",
-  keywords: ["digital marketing blog Sri Lanka", "SEO tips Sri Lanka"],
+  keywords: ["software development blog", "Next.js guide", "AI chatbot guide", "technical SEO checklist"],
 });
 
 export default function BlogPage() {
@@ -41,11 +42,12 @@ export default function BlogPage() {
         fullHeight
         title="Ideas and insights to"
         accent="grow your business."
-        description="Practical articles on AI, software, design and digital growth from the Chronodeck team, written to help you build smarter and move faster."
+        description="Practical articles on AI, software, design and digital growth from the Chronodec IT team, written to help you build smarter and move faster."
       >
         <BlogLatest />
       </WorkHero>
       <FeaturedBlogs />
+      <FaqSection />
       <Footer />
     </div>
   );

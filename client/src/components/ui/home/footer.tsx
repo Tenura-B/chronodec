@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
+import { sendContact } from "@/app/actions/contact";
+import { EightPointStar } from "@/components/ui/eight-point-star";
 import { SocialLinks } from "@/components/ui/social-links";
 
 const FOOTER_COLUMNS = [
@@ -59,6 +61,77 @@ const STARS = [
   { x: "88%", y: "52%", s: 2 },
   { x: "38%", y: "58%", s: 2 },
 ];
+
+const FIELD_WRAP =
+  "group flex items-center gap-3 rounded-xl border border-white/15 bg-white/[0.04] px-4 h-[52px] transition-colors focus-within:border-[#38d9d0] focus-within:bg-white/[0.07] hover:border-white/30";
+const FIELD_INPUT =
+  "peer w-full min-w-0 bg-transparent text-[15px] text-white placeholder:text-white/45 outline-none";
+
+/** Footer "Let's talk" form: clear labels, roomy fields, validation, and it opens an email to us. */
+function TalkForm() {
+  const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    data.set("source", "Footer");
+    setSending(true);
+    setError("");
+    const res = await sendContact(data);
+    setSending(false);
+    if (res?.ok) {
+      setSent(true);
+      form.reset();
+    } else {
+      setError(res?.error ?? "Something went wrong. Please try again.");
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="mt-8 sm:mt-10 w-full max-w-[680px] text-left">
+      <input type="text" name="company_website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+      <div className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-3 sm:items-end">
+        <label className="block">
+          <span className="mb-2 block text-xs font-medium tracking-wide text-white/75">Your name</span>
+          <span className={FIELD_WRAP}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" className="w-[18px] h-[18px] shrink-0 text-white/45 group-focus-within:text-[#38d9d0]" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.8" />
+              <path d="M4.5 20c.9-3.6 3.9-5.6 7.5-5.6s6.6 2 7.5 5.6" />
+            </svg>
+            <input type="text" name="name" required autoComplete="name" placeholder="e.g. Nimal Perera" className={FIELD_INPUT} onInput={() => setSent(false)} />
+          </span>
+        </label>
+
+        <label className="block">
+          <span className="mb-2 block text-xs font-medium tracking-wide text-white/75">Email address</span>
+          <span className={FIELD_WRAP}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="w-[18px] h-[18px] shrink-0 text-white/45 group-focus-within:text-[#38d9d0]" aria-hidden="true">
+              <rect x="3" y="5.5" width="18" height="13" rx="2" />
+              <path d="m3.5 7 8.5 6 8.5-6" />
+            </svg>
+            <input type="email" name="email" required autoComplete="email" inputMode="email" placeholder="you@company.com" className={FIELD_INPUT} onInput={() => setSent(false)} />
+          </span>
+        </label>
+
+        <div className="inline-flex items-stretch gap-[2px] shadow-xl h-[52px]">
+          <button type="submit" disabled={sending} className="flex-1 sm:flex-none px-6 bg-white text-black text-[11px] sm:text-xs font-medium tracking-wide hover:bg-zinc-200 transition-colors cursor-pointer disabled:opacity-70 disabled:cursor-wait">
+            {sending ? "Sending…" : "Contact Us"}
+          </button>
+          <button type="submit" disabled={sending} aria-label="Contact Us" className="w-12 bg-white text-black flex items-center justify-center hover:bg-zinc-200 transition-colors cursor-pointer">
+            <EightPointStar className="w-3.5 h-3.5 text-black" />
+          </button>
+        </div>
+      </div>
+
+      <p role="status" aria-live="polite" className={`mt-3 min-h-[1.25rem] text-center sm:text-left text-xs ${error ? "text-red-300" : "text-[#38d9d0]"}`}>
+        {error || (sent ? "Thanks! We got your details and will be in touch within one business day." : "")}
+      </p>
+    </form>
+  );
+}
 
 export default function Footer() {
   const footerRef = useRef<HTMLElement>(null);
@@ -158,32 +231,10 @@ export default function Footer() {
             Let&apos;s talk.
           </h2>
 
-          <form
-            onSubmit={(e) => e.preventDefault()}
-            className="mt-10 sm:mt-12 w-full max-w-[560px] flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-0 border border-white/15 bg-white/[0.02] backdrop-blur-sm px-3 py-2.5 sm:py-2"
-          >
-            <input
-              type="text"
-              name="name"
-              placeholder="Name"
-              aria-label="Name"
-              className="flex-1 min-w-0 bg-transparent px-2 py-1.5 text-xs text-white placeholder:text-white/70 outline-none"
-            />
-            <input
-              type="email"
-              name="email"
-              placeholder="Email"
-              aria-label="Email"
-              className="flex-1 min-w-0 bg-transparent px-2 py-1.5 text-xs text-white placeholder:text-white/70 outline-none"
-            />
-            <button
-              type="submit"
-              className="shrink-0 inline-flex items-center justify-center gap-1.5 border border-white/25 px-4 py-1.5 text-[11px] sm:text-xs tracking-wide text-white/90 hover:bg-white/10 hover:border-white/45 transition-colors cursor-pointer"
-            >
-              Contact Us
-              <span aria-hidden="true">›</span>
-            </button>
-          </form>
+          <p className="mt-5 max-w-[460px] text-[13px] sm:text-sm font-light leading-[1.7] text-white/60">
+            Leave your name and email and we&apos;ll get back to you within one business day.
+          </p>
+          <TalkForm />
         </div>
 
         {/* --- Brand + Link Columns --- */}

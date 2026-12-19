@@ -25,10 +25,10 @@ const PRODUCTS: ProductCardItem[] = [
     id: "mobile-app",
     badge: "Still in Preview",
     isPreview: true,
-    name: "Chronodeck Mobile App",
+    name: "Chronodec Mobile App",
     ctaLabel: "Request Preview",
     image: "/images/projects/mobile2.jpg",
-    imageAlt: "Chronodeck Mobile App preview showcase",
+    imageAlt: "Chronodec Mobile App preview showcase",
   },
 ];
 

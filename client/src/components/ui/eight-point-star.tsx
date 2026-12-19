@@ -1,6 +1,6 @@
 import React from "react";
 
-/** Chronodeck 8-point star brand mark. */
+/** Chronodec 8-point star brand mark. */
 export function EightPointStar({ className = "w-3.5 h-3.5" }: { className?: string }) {
   return (
     <svg

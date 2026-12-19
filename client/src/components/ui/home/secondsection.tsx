@@ -129,7 +129,7 @@ function ServicePanel({ service, isExpanded, onActivate }: ServicePanelProps) {
         }`}
       />
 
-      {/* Atmospheric Chronodeck Gradient Overlay */}
+      {/* Atmospheric Chronodec Gradient Overlay */}
       <div
         aria-hidden="true"
         className="absolute inset-0 transition-opacity duration-500"
@@ -259,7 +259,7 @@ function CenterContainer({ isExpanded, onActivate }: CenterContainerProps) {
       >
         <EightPointStar className="w-5 h-5 text-[#22e5d4] shrink-0" />
         <span className="text-xs font-medium tracking-[0.22em] uppercase text-white/85 lg:[writing-mode:vertical-rl] lg:rotate-180">
-          Chronodeck
+          Chronodec
         </span>
         <span className="text-[10px] font-mono text-[#22e5d4]/80">04</span>
       </div>
@@ -276,7 +276,7 @@ function CenterContainer({ isExpanded, onActivate }: CenterContainerProps) {
           <div className="inline-flex items-center gap-2.5 text-white">
             <EightPointStar className="w-5 h-5 text-[#22e5d4]" />
             <span className="text-xs font-medium tracking-[0.16em] uppercase text-white/90">
-              Chronodeck Core
+              Chronodec Core
             </span>
           </div>
           <span className="px-2.5 py-1 rounded-full border border-[#22e5d4]/35 bg-[#020304]/60 text-[10px] font-mono uppercase tracking-[0.14em] text-[#22e5d4]">
@@ -296,10 +296,10 @@ function CenterContainer({ isExpanded, onActivate }: CenterContainerProps) {
 
         <div className="flex items-center justify-between pt-4 border-t border-white/15">
           <span className="text-[11px] font-medium tracking-wide text-white/85">
-            Build with Chronodeck
+            Build with Chronodec
           </span>
           <span className="text-[11px] font-mono text-[#22e5d4]">
-            100+ Delivered
+            10+ Delivered
           </span>
         </div>
       </div>

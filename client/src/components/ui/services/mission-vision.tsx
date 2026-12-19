@@ -27,10 +27,10 @@ const BLOCKS = [
 ];
 
 const STATS = [
-  { value: "100+", label: "Projects delivered" },
-  { value: "50+", label: "Happy clients" },
-  { value: "98%", label: "Positive reviews" },
-  { value: "5+", label: "Years in business" },
+  { value: "10+", label: "Projects delivered" },
+  { value: "5", label: "Happy clients" },
+  { value: "5", label: "Industries served" },
+  { value: "2", label: "Years in business" },
 ];
 
 function MissionCard({ block }: { block: (typeof BLOCKS)[number] }) {
@@ -111,7 +111,7 @@ export default function MissionVision() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/projects/officee222.webp"
-              alt="The Chronodeck office"
+              alt="The Chronodec office"
               loading="lazy"
               className="absolute inset-0 w-full h-full object-cover object-[50%_40%]"
             />

@@ -89,7 +89,7 @@ export default function ServicesStatement() {
           <footer className="relative mt-8 sm:mt-12 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
             <span aria-hidden="true" className="w-10 h-[2px] bg-[#1a8280]" />
             <cite className="not-italic text-sm text-zinc-500">
-              <span className="block sm:inline font-medium text-zinc-900">The Chronodeck Team</span>
+              <span className="block sm:inline font-medium text-zinc-900">The Chronodec Team</span>
               <span className="hidden sm:inline mx-2 text-zinc-300">/</span>
               <span className="block sm:inline">Design, engineering &amp; growth</span>
             </cite>

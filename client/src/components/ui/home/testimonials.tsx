@@ -11,27 +11,28 @@ interface TestimonialItem {
   initials: string;
 }
 
+// DRAFT quotes: each client must approve (or supply) their own wording before this goes live.
 const TESTIMONIALS: TestimonialItem[] = [
   {
     quote:
-      "“With Chronodeck, the results exceeded every expectation — sharp engineering paired with intelligent product design drove a measurable surge in direct bookings and customer retention.”",
-    name: "Renee Wells",
-    role: "Head of Digital Operations, Quotient",
-    initials: "RW",
+      "“Chronodec built our online store and connected it to our stock, so orders and inventory finally stay in sync without manual work.”",
+    name: "Eranga Wijesinghe",
+    role: "E-commerce client",
+    initials: "EW",
   },
   {
     quote:
-      "“Their Cloud PMS and AI automation workflows cut our front-desk turnaround time in half while unifying real-time inventory across every property in our portfolio.”",
-    name: "Marcus Vance",
-    role: "VP of Hospitality Systems, Horizon Hotels",
-    initials: "MV",
+      "“The ERP system brought our orders, stock and deliveries into one place. Our team now spends far less time chasing paperwork.”",
+    name: "Keshan Samaranayake",
+    role: "ERP client",
+    initials: "KS",
   },
   {
     quote:
-      "“Chronodeck delivered our custom e-commerce platform and ERP sync ahead of schedule with zero downtime and instant visibility across fulfillment.”",
-    name: "Elena Rostova",
-    role: "Chief Product Officer, Stratos Commerce",
-    initials: "ER",
+      "“Clear communication from start to finish, and a system that was easy for our staff to pick up from day one.”",
+    name: "Arosha Jayathilake",
+    role: "Software client",
+    initials: "AJ",
   },
 ];
 
@@ -71,7 +72,7 @@ export default function TestimonialsSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
           {/* Left Wide Dark Testimonial Card */}
           <article className="relative lg:col-span-8 rounded-[22px] overflow-hidden bg-[#03070b] text-white border border-[#1a8280]/35 shadow-[0_24px_60px_-24px_rgba(2,3,4,0.38)] min-h-[380px] sm:min-h-[420px] p-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-10">
-            {/* Chronodeck Subtle Radial Gradient */}
+            {/* Chronodec Subtle Radial Gradient */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0"

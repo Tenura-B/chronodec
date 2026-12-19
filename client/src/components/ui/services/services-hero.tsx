@@ -89,7 +89,7 @@ export default function ServicesHero() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/projects/chronooff.webp"
-              alt="Inside the Chronodeck studio"
+              alt="Inside the Chronodec studio"
               loading="eager"
               decoding="async"
               className="absolute inset-0 w-full h-full object-cover object-[50%_58%] transition-transform duration-500 group-hover:scale-[1.03]"
@@ -125,7 +125,7 @@ export default function ServicesHero() {
             </h3>
 
             <div className="text-[3rem] sm:text-[3.4rem] font-semibold tracking-[-0.03em] leading-none text-white">
-              <CountUp value="100+" />
+              <CountUp value="10+" />
             </div>
 
             <div className="flex items-center">
@@ -148,7 +148,7 @@ export default function ServicesHero() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/projects/office1.jpg"
-              alt="Chronodeck team collaborating in the office"
+              alt="Chronodec team collaborating in the office"
               loading="eager"
               decoding="async"
               className="absolute inset-0 w-full h-full object-cover object-[50%_70%] transition-transform duration-500 group-hover:scale-[1.03]"

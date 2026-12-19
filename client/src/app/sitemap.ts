@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { CONTENT_LAST_MODIFIED, SITE_PAGES, absoluteUrl } from "@/lib/site";
 import { servicePath } from "@/lib/service-pages";
 import { SERVICE_DETAIL_SLUGS } from "@/lib/service-details";
+import { POSTS, blogPath } from "@/lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = SITE_PAGES.map((page) => ({
@@ -17,5 +18,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly",
     priority: 0.9,
   }));
-  return [...pages, ...services];
+  const posts: MetadataRoute.Sitemap = POSTS.map((p) => ({
+    url: absoluteUrl(blogPath(p.slug)),
+    lastModified: p.dateModified,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+  return [...pages, ...services, ...posts];
 }

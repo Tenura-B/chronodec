@@ -126,7 +126,7 @@ export default function ThirdSection() {
                   4 built-in advantages powering every Chronodec delivery
                 </p>
                 <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#22e5d4]">
-                  98% Client Satisfaction
+                  5 Industries Served
                 </span>
               </div>
 

@@ -63,8 +63,8 @@ const PROJECT_IMAGES: ProjectBentoImage[] = [
 ];
 
 const SECONDARY_METRICS = [
-  { value: "98%", label: "Client Satisfaction" },
-  { value: "50+", label: "Happy Clients" },
+  { value: "5", label: "Industries Served" },
+  { value: "5", label: "Happy Clients" },
 ];
 
 export default function ProjectsSection() {
@@ -146,7 +146,7 @@ export default function ProjectsSection() {
 
           {/* --- Center Metric Container --- */}
           <article className="order-first lg:order-none md:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-2 lg:row-span-2 relative overflow-hidden rounded-[22px] border border-[#1a8280]/45 bg-[#03070b] text-white p-7 sm:p-8 flex flex-col justify-between shadow-[0_28px_70px_-24px_rgba(2,3,4,0.5)] min-h-[320px] lg:min-h-0">
-            {/* Chronodeck Teal -> Blue -> Violet Top Radial Glow */}
+            {/* Chronodec Teal -> Blue -> Violet Top Radial Glow */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0"
@@ -180,7 +180,7 @@ export default function ProjectsSection() {
             {/* Hero Center Metric */}
             <div className="relative z-10 my-auto py-4 text-center">
               <div className="text-5xl sm:text-6xl xl:text-[4.25rem] font-medium tracking-[-0.04em] leading-none bg-gradient-to-b from-white via-white to-[#22e5d4] bg-clip-text text-transparent">
-                <CountUp value="100+" />
+                <CountUp value="10+" />
               </div>
               <p className="mt-2.5 text-sm sm:text-base font-medium text-white/90 tracking-tight">
                 Digital &amp; Software Solutions Delivered

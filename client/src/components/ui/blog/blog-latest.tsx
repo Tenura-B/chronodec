@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
-import { LATEST_POST } from "@/lib/blog";
+import { LATEST_POST, blogPath, formatDate } from "@/lib/blog";
+import { EightPointStar } from "@/components/ui/eight-point-star";
 
 /** Latest blog showcase for the hero: image on the left, post details on the right. */
 export default function BlogLatest() {
@@ -22,14 +23,15 @@ export default function BlogLatest() {
       >
         {/* Image (left) */}
         <Link
-          href={`/blog#${post.slug}`}
-          className="group relative block overflow-hidden rounded-2xl bg-black/40 min-h-[260px]"
+          href={blogPath(post.slug)}
+          className="group relative block overflow-hidden rounded-2xl bg-[#f4fbfa] min-h-[260px]"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={post.image}
-            alt={post.title}
+            alt={post.imageAlt}
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            style={{ objectPosition: post.imagePosition }}
           />
         </Link>
 
@@ -60,19 +62,28 @@ export default function BlogLatest() {
             <div className="min-w-0">
               <p className="text-sm font-medium text-white">{post.author?.name}</p>
               <p className="text-xs text-white/55">
-                {post.author?.role} <span className="mx-1.5">•</span> {post.date}{" "}
+                {post.author?.role} <span className="mx-1.5">•</span> {formatDate(post.datePublished)}{" "}
                 <span className="mx-1.5">•</span> {post.readTime}
               </p>
             </div>
           </div>
 
-          <Link
-            href={`/blog#${post.slug}`}
-            className="mt-7 self-start inline-flex items-center gap-2.5 px-4 py-2.5 border border-white/25 bg-transparent hover:bg-white/10 hover:border-white/45 text-[11px] sm:text-xs tracking-wide text-white/90 transition-colors"
-          >
-            Read article
-            <span aria-hidden="true">→</span>
-          </Link>
+          {/* Site primary button: white split button with star */}
+          <div className="mt-7 self-start inline-flex items-stretch gap-[2px] shadow-xl">
+            <Link
+              href={blogPath(post.slug)}
+              className="px-6 py-2.5 bg-white text-black text-[11px] sm:text-xs font-medium tracking-wide hover:bg-zinc-200 transition-colors"
+            >
+              Read Article
+            </Link>
+            <Link
+              href={blogPath(post.slug)}
+              aria-label={`Read article: ${post.title}`}
+              className="w-10 bg-white text-black flex items-center justify-center hover:bg-zinc-200 transition-colors"
+            >
+              <EightPointStar className="w-3.5 h-3.5 text-black" />
+            </Link>
+          </div>
         </div>
       </article>
     </div>

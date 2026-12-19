@@ -88,7 +88,7 @@ export default function SiteNavbar({ active, className = "" }: SiteNavbarProps) 
             }}
           >
             <div className="relative w-full max-w-[660px] xl:max-w-[720px] 2xl:max-w-[760px] mx-auto px-4 sm:px-5 py-2 xl:py-2.5 rounded-2xl bg-[#040608]/85 backdrop-blur-md border border-white/[0.09] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.8)] flex items-center justify-between">
-              {/* Left: ✳ Chronodeck */}
+              {/* Left: ✳ Chronodec */}
               <Link href="/" className="flex items-center gap-2 text-white/95 hover:text-white transition-colors">
                 <span className="relative w-6 h-6 shrink-0 rounded-md bg-white overflow-hidden flex items-center justify-center">
                   {/* eslint-disable-next-line @next/next/no-img-element */}

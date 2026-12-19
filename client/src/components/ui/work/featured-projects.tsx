@@ -1,9 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 
-const CATEGORIES = ["Websites", "Logo & Branding", "SaaS", "Mobile Apps", "ERP E-Commerce"] as const;
+const CATEGORIES = ["ERP E-Commerce", "Websites", "Logo & Branding", "SaaS", "Mobile Apps"] as const;
 type Category = (typeof CATEGORIES)[number];
+
+// Hidden for now — remove from this list to show the pill again.
+const HIDDEN_CATEGORIES: Category[] = ["Websites", "Logo & Branding"];
 
 interface Project {
   title: string;
@@ -17,11 +21,11 @@ interface Project {
 const PROJECTS: Project[] = [
   {
     title: "E-Commerce Storefront",
-    category: "Websites",
+    category: "ERP E-Commerce",
     description:
       "A conversion-focused online store with smooth browsing, quick checkout and a design that lets the products take centre stage.",
     tags: ["Retail", "Storefront", "Custom Build"],
-    image: "/images/projects/rightimage.webp",
+    image: "/images/projects/ecom1.webp",
     href: "#",
   },
   {
@@ -52,30 +56,21 @@ const PROJECTS: Project[] = [
     href: "#",
   },
   {
-    title: "Team Workspace SaaS",
+    title: "Hotel Management SaaS",
     category: "SaaS",
     description:
-      "A collaborative workspace product with onboarding, subscriptions and role-based access, built to scale from first users to thousands.",
-    tags: ["SaaS", "Subscriptions", "Web App"],
-    image: "/images/projects/topimage.webp",
+      "A live hotel management platform that brings reservations, rooms, guests and billing into one dashboard, so front-desk teams spend less time on admin.",
+    tags: ["Hospitality", "Bookings", "Live SaaS"],
+    image: "/images/projects/pro23.webp",
     href: "#",
   },
   {
-    title: "Wellness & Fitness App",
+    title: "Ride-Hailing App",
     category: "Mobile Apps",
     description:
-      "A smooth iOS and Android app with personalised plans, progress tracking and push reminders that keep users coming back.",
-    tags: ["iOS", "Android", "Tracking"],
-    image: "/images/projects/mobilenew.webp",
-    href: "#",
-  },
-  {
-    title: "Food Ordering App",
-    category: "Mobile Apps",
-    description:
-      "A fast ordering experience with live order status, saved favourites and secure in-app payments for restaurants and customers.",
-    tags: ["Ordering", "Payments", "Cross-Platform"],
-    image: "/images/projects/mobile.webp",
+      "A ride-hailing app for iOS and Android with instant booking, live driver tracking, fare estimates and secure in-app payments for riders and drivers.",
+    tags: ["iOS", "Android", "Live Tracking"],
+    image: "/images/projects/app1.webp",
     href: "#",
   },
   {
@@ -84,13 +79,22 @@ const PROJECTS: Project[] = [
     description:
       "An online store connected live to inventory, orders and finance, so stock and fulfilment always match what customers see.",
     tags: ["ERP", "Inventory", "Fulfilment"],
-    image: "/images/projects/tankhqpro.webp",
+    image: "/images/projects/pro2.webp",
+    href: "#",
+  },
+  {
+    title: "Distribution ERP System",
+    category: "ERP E-Commerce",
+    description:
+      "An ERP system built for a distribution agency, bringing stock, orders, deliveries and billing into one place so the whole operation runs from a single source of truth.",
+    tags: ["ERP", "Distribution", "Inventory"],
+    image: "/images/projects/samsons-erp.webp",
     href: "#",
   },
 ];
 
 export default function FeaturedProjects() {
-  const [active, setActive] = useState<Category>("Websites");
+  const [active, setActive] = useState<Category>("ERP E-Commerce");
   const visible = PROJECTS.filter((p) => p.category === active);
 
   return (
@@ -101,21 +105,23 @@ export default function FeaturedProjects() {
       <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-7 lg:px-10 xl:px-14">
         {/* Filter pills */}
         <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-          {CATEGORIES.map((cat) => {
+          {CATEGORIES.filter((cat) => !HIDDEN_CATEGORIES.includes(cat)).map((cat) => {
             const isActive = cat === active;
+            const count = PROJECTS.filter((p) => p.category === cat).length;
             return (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setActive(cat)}
                 aria-pressed={isActive}
-                className={`px-5 py-2 rounded-full border text-[13px] transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-4 py-2 text-[12px] tracking-wide border transition-colors cursor-pointer ${
                   isActive
-                    ? "bg-[#043b3a] border-[#38d9d0]/60 text-white"
-                    : "border-white/25 text-white/80 hover:border-white/50 hover:text-white"
+                    ? "bg-white text-black border-white"
+                    : "bg-white/[0.03] text-white/75 border-white/15 hover:border-white/40 hover:text-white"
                 }`}
               >
                 {cat}
+                <span className={`text-[10.5px] font-mono ${isActive ? "text-black/50" : "text-white/40"}`}>{count}</span>
               </button>
             );
           })}
@@ -137,12 +143,13 @@ export default function FeaturedProjects() {
                   i % 2 === 1 ? "md:order-2" : ""
                 }`}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src={project.image}
-                  alt={project.title}
-                  loading="lazy"
-                  className="absolute inset-0 w-full h-full object-cover"
+                  alt={`${project.title} screenshot`}
+                  fill
+                  quality={90}
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover"
                 />
               </div>
 

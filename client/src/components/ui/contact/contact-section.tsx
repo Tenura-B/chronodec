@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { EightPointStar } from "@/components/ui/eight-point-star";
 import { SITE } from "@/lib/site";
 import { SocialLinks } from "@/components/ui/social-links";
+import { sendContact } from "@/app/actions/contact";
 
 const INTERESTS = [
   "Web Design",
@@ -22,6 +23,8 @@ const FIELD =
 export default function ContactSection() {
   const [selected, setSelected] = useState<string[]>([]);
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
   const toggle = (item: string) =>
     setSelected((cur) => (cur.includes(item) ? cur.filter((i) => i !== item) : [...cur, item]));
@@ -155,11 +158,21 @@ export default function ContactSection() {
             ) : (
               <form
                 className="mt-8"
-                onSubmit={(e) => {
+                onSubmit={async (e) => {
                   e.preventDefault();
-                  setSent(true);
+                  setSending(true);
+                  setError("");
+                  const data = new FormData(e.currentTarget);
+                  data.set("interests", selected.join(", "));
+                  data.set("source", "Contact page");
+                  const res = await sendContact(data);
+                  setSending(false);
+                  if (res?.ok) setSent(true);
+                  else setError(res?.error ?? "Something went wrong. Please try again.");
                 }}
               >
+                {/* Honeypot for bots, hidden from people */}
+                <input type="text" name="company_website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                 <p className="text-xs text-white/60">I&apos;m interested in</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {INTERESTS.map((item) => {
@@ -193,18 +206,25 @@ export default function ContactSection() {
                 <div className="mt-8 flex items-stretch gap-[2px] shadow-xl">
                   <button
                     type="submit"
-                    className="flex-1 px-6 py-3 bg-white text-black text-xs font-medium tracking-wide hover:bg-zinc-200 transition-colors cursor-pointer"
+                    disabled={sending}
+                    className="flex-1 px-6 py-3 bg-white text-black text-xs font-medium tracking-wide hover:bg-zinc-200 transition-colors cursor-pointer disabled:opacity-70 disabled:cursor-wait"
                   >
-                    Submit
+                    {sending ? "Sending…" : "Submit"}
                   </button>
                   <button
                     type="submit"
                     aria-label="Submit"
+                    disabled={sending}
                     className="w-12 bg-white text-black flex items-center justify-center hover:bg-zinc-200 transition-colors cursor-pointer"
                   >
                     <EightPointStar className="w-3.5 h-3.5 text-black" />
                   </button>
                 </div>
+                {error && (
+                  <p role="alert" className="mt-4 text-sm text-red-300">
+                    {error}
+                  </p>
+                )}
               </form>
             )}
           </div>

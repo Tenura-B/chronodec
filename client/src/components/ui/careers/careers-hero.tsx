@@ -1,17 +1,46 @@
 import React from "react";
 import Link from "next/link";
 import { EightPointStar } from "@/components/ui/eight-point-star";
-import CountUp from "@/components/ui/count-up";
+import TeamVoices from "@/components/ui/careers/team-voices";
 import SiteNavbar from "@/components/ui/site-navbar";
 import { HERO_BACKGROUND_COLOR, HERO_BACKGROUND_IMAGE } from "@/lib/hero-background";
 
 const TILE_CLASS =
   "group relative overflow-hidden rounded-[20px] sm:rounded-[24px] border border-[#1a8280]/30 bg-[#03070b]";
 
-const HERO_STATS = [
-  { value: "100+", label: "Projects shipped by the team" },
-  { value: "50+", label: "Clients we build for" },
-  { value: "5+", label: "Years building software" },
+const PERKS = [
+  {
+    label: "Appreciation & gifts",
+    icon: (
+      <>
+        <rect x="3" y="8" width="18" height="4" rx="1" />
+        <path d="M5 12v8h14v-8M12 8v12M12 8S10.5 4 8 4a2 2 0 0 0 0 4M12 8s1.5-4 4-4a2 2 0 0 1 0 4" />
+      </>
+    ),
+  },
+  {
+    label: "On-time payments",
+    icon: (
+      <>
+        <rect x="2.5" y="6" width="19" height="12" rx="2" />
+        <circle cx="12" cy="12" r="2.6" />
+        <path d="M6 9.5v5M18 9.5v5" />
+      </>
+    ),
+  },
+  {
+    label: "Employee development plans",
+    icon: <path d="M12 21v-9M12 12c0-4 3-6.5 7-6.5 0 4-3 6.5-7 6.5ZM12 14c0-3.4-2.6-5.5-6-5.5 0 3.4 2.6 5.5 6 5.5ZM8 21h8" />,
+  },
+  {
+    label: "Enjoyable moments at work",
+    icon: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M8 14.5s1.5 2 4 2 4-2 4-2M9 9.5h.01M15 9.5h.01" />
+      </>
+    ),
+  },
 ];
 
 export default function CareersHero() {
@@ -82,50 +111,38 @@ export default function CareersHero() {
           </div>
         </div>
 
-        {/* Image | Stat card | Image */}
-        <div className="mt-8 sm:mt-10 lg:mt-8 grid grid-cols-1 lg:grid-cols-[1.55fr_0.9fr_1.55fr] gap-4 sm:gap-5 lg:flex-1 lg:min-h-[260px] lg:max-h-[640px]">
-          <figure className={`${TILE_CLASS} aspect-[16/10] lg:aspect-auto`}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/projects/officee222.webp"
-              alt="The Chronodec studio"
-              className="absolute inset-0 w-full h-full object-cover object-[50%_45%] transition-transform duration-500 group-hover:scale-[1.03]"
-            />
-            <figcaption className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6 bg-gradient-to-t from-[#020304]/85 to-transparent">
-              <p className="text-sm font-medium text-white">Our studio</p>
-              <p className="text-xs text-white/70">Kandy, Sri Lanka</p>
-            </figcaption>
-          </figure>
-
+        {/* Text card | Image carousel with team quotes | Perks */}
+        <div className="mt-8 sm:mt-10 lg:mt-8 grid grid-cols-1 lg:grid-cols-[0.9fr_1.6fr_1fr] gap-4 sm:gap-5 lg:flex-1 lg:min-h-[260px] lg:max-h-[640px]">
           <div
-            className={`${TILE_CLASS} p-6 sm:p-7 flex flex-col justify-between gap-6`}
+            className={`${TILE_CLASS} p-6 sm:p-8 flex flex-col justify-between gap-8 min-h-[220px]`}
             style={{
               backgroundImage:
                 "radial-gradient(ellipse 90% 70% at 100% 100%, rgba(15, 138, 110, 0.35) 0%, transparent 70%), linear-gradient(180deg, #04141a 0%, #062b30 100%)",
             }}
           >
-            {HERO_STATS.map((stat, i) => (
-              <div key={stat.label} className={i > 0 ? "pt-5 border-t border-white/10" : ""}>
-                <div className="text-[2.2rem] sm:text-[2.5rem] font-semibold tracking-[-0.03em] leading-none text-white">
-                  <CountUp value={stat.value} delay={i * 150} />
-                </div>
-                <p className="mt-1.5 text-xs text-white/65">{stat.label}</p>
-              </div>
-            ))}
+            <EightPointStar className="w-6 h-6 text-[#38d9d0]" />
+            <p className="text-[1.3rem] sm:text-[1.5rem] lg:text-[1.35rem] xl:text-[1.6rem] font-light tracking-[-0.02em] leading-[1.3] text-white/95">
+              Chronodec is a place where you{" "}
+              <span className="text-[#38d9d0]">grow professionally</span> while keeping balance,
+              purpose and peace of mind.
+            </p>
           </div>
 
-          <figure className={`${TILE_CLASS} aspect-[16/10] lg:aspect-auto`}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/service-web-mobile.webp"
-              alt="Product work by the Chronodec team"
-              className="absolute inset-0 w-full h-full object-cover object-[50%_60%] transition-transform duration-500 group-hover:scale-[1.03]"
-            />
-            <figcaption className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6 bg-gradient-to-t from-[#020304]/85 to-transparent">
-              <p className="text-sm font-medium text-white">Real client work</p>
-              <p className="text-xs text-white/70">From day one</p>
-            </figcaption>
+          <figure className={`${TILE_CLASS} aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto`}>
+            <TeamVoices />
           </figure>
+
+          <ul className="flex flex-col gap-3 sm:gap-4 lg:justify-center">
+            {PERKS.map((perk) => (
+              <li
+                key={perk.label}
+                className="flex flex-1 lg:max-h-[110px] items-center gap-4 rounded-2xl border border-[#1a8280]/60 bg-[#03070b]/80 px-5 py-4 sm:py-5 transition-colors hover:border-[#38d9d0]"
+              >
+                <svg viewBox="0 0 24 24" className="w-6 h-6 shrink-0 text-[#38d9d0]" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{perk.icon}</svg>
+                <span className="text-[15px] sm:text-[17px] font-medium tracking-[-0.01em] text-white">{perk.label}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

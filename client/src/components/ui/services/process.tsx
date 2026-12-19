@@ -89,7 +89,7 @@ export default function ServicesProcess() {
           </div>
           <p className="max-w-[620px] text-sm sm:text-[15px] leading-[1.65] text-zinc-500">
             Design, engineering, AI and growth all connect through a single
-            Chronodeck team, so your product moves faster with nothing lost
+            Chronodec team, so your product moves faster with nothing lost
             between handoffs.
           </p>
         </div>

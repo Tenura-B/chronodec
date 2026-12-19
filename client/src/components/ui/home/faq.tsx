@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { EightPointStar } from "@/components/ui/eight-point-star";
 import { FAQS } from "@/lib/faq-data";
+import { SITE } from "@/lib/site";
 
 const BRAND_GRADIENT =
   "radial-gradient(ellipse 80% 60% at 90% 100%, rgba(2, 39, 44, 0.7) 0%, transparent 70%), linear-gradient(145deg, #0f8a6e 0%, #065a54 45%, #02272c 100%)";
@@ -79,7 +80,8 @@ export default function FaqSection({
               and support for your project needs.
             </p>
 
-            <div className="relative z-10 mt-1 inline-flex items-stretch gap-[2px] shadow-xl">
+            <div className="relative z-10 mt-1 flex flex-wrap items-center justify-center gap-3">
+            <div className="inline-flex items-stretch gap-[2px] shadow-xl">
               <Link
                 href="/contact"
                 className="px-6 py-2.5 bg-white text-black text-[11px] sm:text-xs font-medium tracking-wide hover:bg-zinc-200 transition-colors"
@@ -93,6 +95,20 @@ export default function FaqSection({
               >
                 <EightPointStar className="w-3.5 h-3.5 text-black" />
               </Link>
+            </div>
+
+            {/* Second option: chat on WhatsApp (outlined, like the site's secondary buttons) */}
+            <a
+              href={SITE.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-4 py-2.5 border border-white/40 bg-transparent hover:bg-white/10 hover:border-white/70 text-[11px] sm:text-xs tracking-wide text-white transition-colors"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z" />
+              </svg>
+              WhatsApp Us
+            </a>
             </div>
           </div>
 

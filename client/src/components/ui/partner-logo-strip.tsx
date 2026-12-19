@@ -8,55 +8,56 @@ export interface PartnerLogo {
   mark: React.ReactNode;
 }
 
+const ICON = "w-6 h-6 sm:w-7 sm:h-7";
+
+/** Our clients. Icons are generic industry marks; swap in real logos when available. */
 const PARTNER_LOGOS: PartnerLogo[] = [
   {
-    name: "Aether",
+    name: "Singhe Super",
     mark: (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6 sm:w-7 sm:h-7" aria-hidden="true">
-        <path d="M12 2L3 20h4.2l4.8-9.8L16.8 20H21L12 2zm0 11.2L9.4 18h5.2L12 13.2z" />
+      // shopping cart
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={ICON} aria-hidden="true">
+        <path d="M3 4h2l2.2 10.5h10.6L20 7H6.3" />
+        <circle cx="9" cy="19" r="1.4" />
+        <circle cx="17" cy="19" r="1.4" />
       </svg>
     ),
   },
   {
-    name: "Vertex",
+    name: "Samsons Distributing Agency",
     mark: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="w-6 h-6 sm:w-7 sm:h-7" aria-hidden="true">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M4 6l8 13L20 6M8.5 6L12 12l3.5-6" />
+      // delivery truck
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={ICON} aria-hidden="true">
+        <path d="M2 6h11v10H2zM13 10h4.5L21 13.5V16h-8" />
+        <circle cx="6" cy="17.5" r="1.8" />
+        <circle cx="17" cy="17.5" r="1.8" />
       </svg>
     ),
   },
   {
-    name: "Quantix",
+    name: "Swiss Residence",
     mark: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="w-6 h-6 sm:w-7 sm:h-7" aria-hidden="true">
-        <circle cx="11" cy="11" r="6.5" />
-        <path strokeLinecap="round" d="M15.8 15.8L20 20" />
+      // building
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={ICON} aria-hidden="true">
+        <path d="M5 21V4h14v17M3 21h18M9 8h1M14 8h1M9 12h1M14 12h1M10.5 21v-4h3v4" />
       </svg>
     ),
   },
   {
-    name: "NovaCloud",
+    name: "Jewellery.lk",
     mark: (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6 sm:w-7 sm:h-7" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" fillOpacity="0.18" />
-        <circle cx="12" cy="12" r="4.5" />
+      // gem
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={ICON} aria-hidden="true">
+        <path d="M6 4h12l3 5-9 11L3 9zM3 9h18M9.5 4L8 9l4 11 4-11-1.5-5" />
       </svg>
     ),
   },
   {
-    name: "Lumen",
+    name: "Gurulupotha Rice Mill",
     mark: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-6 h-6 sm:w-7 sm:h-7" aria-hidden="true">
-        <rect x="4" y="4" width="16" height="16" rx="4" />
-        <path strokeLinecap="round" d="M9 12h6M12 9v6" />
-      </svg>
-    ),
-  },
-  {
-    name: "Stratos",
-    mark: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" className="w-6 h-6 sm:w-7 sm:h-7" aria-hidden="true">
-        <path strokeLinecap="round" d="M4 8h16M7 12h10M4 16h16" />
+      // grain stalk
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={ICON} aria-hidden="true">
+        <path d="M12 22V9M12 9c0-3 2-5 2-5s2 2.5-2 5zM12 9c0-3-2-5-2-5s-2 2.5 2 5zM12 14c2-2.5 5-2.5 5-2.5s-1 3.5-5 2.5zM12 14c-2-2.5-5-2.5-5-2.5s1 3.5 5 2.5zM12 19c2-2.5 5-2.5 5-2.5s-1 3.5-5 2.5zM12 19c-2-2.5-5-2.5-5-2.5s1 3.5 5 2.5z" />
       </svg>
     ),
   },
@@ -190,7 +191,7 @@ export default function PartnerLogoStrip({
   theme?: LogoStripTheme;
   /** Items to scroll; defaults to the partner logos. */
   items?: PartnerLogo[];
-  /** Text beside the star; defaults to the "100+ solutions" line. */
+  /** Text beside the star; defaults to the "10+ solutions" line. */
   caption?: React.ReactNode;
   /** Solid-colour edge fades; turn off over gradient backgrounds. */
   fades?: boolean;
@@ -207,7 +208,7 @@ export default function PartnerLogoStrip({
           >
             {caption ?? (
               <>
-                WE&apos;VE DELIVERED 100+ DIGITAL
+                WE&apos;VE DELIVERED 10+ DIGITAL
                 <br />
                 AND SOFTWARE SOLUTIONS.
               </>

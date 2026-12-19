@@ -26,7 +26,7 @@ export function organizationSchema(): Json {
     "@id": ORG_ID,
     name: SITE.name,
     legalName: SITE.legalName,
-    alternateName: ["Chronodec", "Chronodec IT Sri Lanka"],
+    alternateName: ["Chronodec", "ChronodecIT", "Chronodec IT Sri Lanka"],
     url: SITE.url,
     logo: {
       "@type": "ImageObject",
@@ -191,5 +191,32 @@ export function faqListSchema(faqs: { question: string; answer: string }[]): Jso
       name: f.question,
       acceptedAnswer: { "@type": "Answer", text: f.answer },
     })),
+  };
+}
+
+/** BlogPosting schema for a /blog/[slug] article. */
+export function articleSchema(opts: {
+  title: string;
+  description: string;
+  path: string;
+  image: string;
+  datePublished: string;
+  dateModified: string;
+  authorName: string;
+  keywords: string[];
+}): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: opts.title,
+    description: opts.description,
+    image: absoluteUrl(opts.image),
+    datePublished: opts.datePublished,
+    dateModified: opts.dateModified,
+    author: { "@type": "Person", name: opts.authorName, worksFor: { "@type": "Organization", name: SITE.name, url: SITE.url } },
+    publisher: { "@id": ORG_ID },
+    mainEntityOfPage: { "@type": "WebPage", "@id": absoluteUrl(opts.path) },
+    keywords: opts.keywords.join(", "),
+    inLanguage: "en",
   };
 }

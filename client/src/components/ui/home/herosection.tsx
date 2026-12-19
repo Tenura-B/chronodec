@@ -20,9 +20,9 @@ const AMBIENT_SPECKS = [
 ];
 
 const HERO_METRICS = [
-  { value: "100+", label: "Projects Delivered" },
-  { value: "50+", label: "Happy Clients" },
-  { value: "98%", label: "Client Satisfaction" },
+  { value: "10+", label: "Projects Delivered" },
+  { value: "5", label: "Happy Clients" },
+  { value: "5", label: "Industries Served" },
 ];
 
 export default function HeroSection() {
