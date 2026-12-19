@@ -108,20 +108,31 @@ jobs:
           key: ${{ secrets.VPS_SSH_KEY }}
           port: ${{ secrets.VPS_SSH_PORT || 22 }}
           envs: IMAGE,GHCR_USER,GHCR_TOKEN
-          script_stop: true
+          # No `script_stop`: it checks every line separately, so a normal
+          # "not healthy yet" test inside the wait loop aborted the deploy.
           script: |
+            set -eu
             cd /opt/chronodec
             echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
             # Remember the image so `docker compose up` also works after a reboot
             echo "IMAGE=$IMAGE" > .env
             docker compose pull app
             docker compose up -d --remove-orphans
-            docker logout ghcr.io
+            docker logout ghcr.io || true
 
-            # Wait for the app to report healthy, otherwise fail the deploy
-            for i in $(seq 1 30); do
-              status=$(docker inspect --format '{{.State.Health.Status}}' chronodec-app 2>/dev/null || echo starting)
-              [ "$status" = "healthy" ] && echo "App is healthy" && exit 0
+            # Wait up to ~2 minutes for the app to report healthy, otherwise fail the deploy
+            set +e
+            status=unknown
+            for i in $(seq 1 40); do
+              status=$(docker inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' chronodec-app 2>/dev/null)
+              echo "Check $i: ${status:-not found}"
+              if [ "$status" = "healthy" ]; then
+                echo "App is healthy"
+                exit 0
+              fi
               sleep 3
             done
-            echo "App did not become healthy"; docker logs --tail 80 chronodec-app; exit 1
+            echo "App did not become healthy (last status: ${status:-not found})"
+            docker ps -a --filter name=chronodec-app
+            docker logs --tail 80 chronodec-app
+            exit 1
