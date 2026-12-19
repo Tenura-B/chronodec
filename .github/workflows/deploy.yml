@@ -86,13 +86,34 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # SSH from GitHub runners sometimes times out (firewall/fail2ban on the VPS),
+      # so the copy is retried once after a short pause.
       - name: Copy compose file to the VPS
+        id: scp1
+        continue-on-error: true
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           port: ${{ secrets.VPS_SSH_PORT || 22 }}
+          timeout: 60s
+          source: "docker-compose.yml"
+          target: /opt/chronodec
+
+      - name: Wait before retrying the copy
+        if: steps.scp1.outcome == 'failure'
+        run: sleep 45
+
+      - name: Copy compose file to the VPS (retry)
+        if: steps.scp1.outcome == 'failure'
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_SSH_PORT || 22 }}
+          timeout: 60s
           source: "docker-compose.yml"
           target: /opt/chronodec
 
@@ -108,6 +129,7 @@ jobs:
           key: ${{ secrets.VPS_SSH_KEY }}
           port: ${{ secrets.VPS_SSH_PORT || 22 }}
           envs: IMAGE,GHCR_USER,GHCR_TOKEN
+          timeout: 60s
           # No `script_stop`: it checks every line separately, so a normal
           # "not healthy yet" test inside the wait loop aborted the deploy.
           script: |
