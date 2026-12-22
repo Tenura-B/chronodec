@@ -12,7 +12,7 @@ import CareersRoles from "@/components/ui/careers/careers-roles";
 export const metadata: Metadata = pageMetadata({
   title: "Careers at Chronodec IT, a Software Company in Sri Lanka",
   description:
-    "Join Chronodec IT in Sri Lanka. Open roles in web and mobile development, UI/UX design and digital marketing at a growing IT agency.",
+    "Join Chronodec IT in Sri Lanka. Now hiring commission-based sales partners to sell our hotel management software. Flexible, remote, 50% commission.",
   path: "/careers",
   keywords: ["Chronodec IT careers", "IT jobs Sri Lanka", "developer jobs Sri Lanka"],
 });

@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
-import { sendContact } from "@/app/actions/contact";
+import { enquiryEmail, mailtoHref, openGmail, type EmailDraft } from "@/lib/gmail";
 import { EightPointStar } from "@/components/ui/eight-point-star";
 import { SocialLinks } from "@/components/ui/social-links";
 
@@ -69,30 +69,17 @@ const FIELD_INPUT =
 
 /** Footer "Let's talk" form: clear labels, roomy fields, validation, and it opens an email to us. */
 function TalkForm() {
-  const [sent, setSent] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [error, setError] = useState("");
+  const [draft, setDraft] = useState<EmailDraft | null>(null);
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const form = e.currentTarget;
-    const data = new FormData(form);
-    data.set("source", "Footer");
-    setSending(true);
-    setError("");
-    const res = await sendContact(data);
-    setSending(false);
-    if (res?.ok) {
-      setSent(true);
-      form.reset();
-    } else {
-      setError(res?.error ?? "Something went wrong. Please try again.");
-    }
+    const email = enquiryEmail(new FormData(e.currentTarget));
+    setDraft(email);
+    openGmail(email);
   }
 
   return (
     <form onSubmit={handleSubmit} className="mt-8 sm:mt-10 w-full max-w-[680px] text-left">
-      <input type="text" name="company_website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <div className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-3 sm:items-end">
         <label className="block">
           <span className="mb-2 block text-xs font-medium tracking-wide text-white/75">Your name</span>
@@ -101,7 +88,7 @@ function TalkForm() {
               <circle cx="12" cy="8" r="3.8" />
               <path d="M4.5 20c.9-3.6 3.9-5.6 7.5-5.6s6.6 2 7.5 5.6" />
             </svg>
-            <input type="text" name="name" required autoComplete="name" placeholder="e.g. Nimal Perera" className={FIELD_INPUT} onInput={() => setSent(false)} />
+            <input type="text" name="name" required autoComplete="name" placeholder="e.g. Nimal Perera" className={FIELD_INPUT} onInput={() => setDraft(null)} />
           </span>
         </label>
 
@@ -112,22 +99,30 @@ function TalkForm() {
               <rect x="3" y="5.5" width="18" height="13" rx="2" />
               <path d="m3.5 7 8.5 6 8.5-6" />
             </svg>
-            <input type="email" name="email" required autoComplete="email" inputMode="email" placeholder="you@company.com" className={FIELD_INPUT} onInput={() => setSent(false)} />
+            <input type="email" name="email" required autoComplete="email" inputMode="email" placeholder="you@company.com" className={FIELD_INPUT} onInput={() => setDraft(null)} />
           </span>
         </label>
 
         <div className="inline-flex items-stretch gap-[2px] shadow-xl h-[52px]">
-          <button type="submit" disabled={sending} className="flex-1 sm:flex-none px-6 bg-white text-black text-[11px] sm:text-xs font-medium tracking-wide hover:bg-zinc-200 transition-colors cursor-pointer disabled:opacity-70 disabled:cursor-wait">
-            {sending ? "Sending…" : "Contact Us"}
+          <button type="submit" className="flex-1 sm:flex-none px-6 bg-white text-black text-[11px] sm:text-xs font-medium tracking-wide hover:bg-zinc-200 transition-colors cursor-pointer">
+            Email Us
           </button>
-          <button type="submit" disabled={sending} aria-label="Contact Us" className="w-12 bg-white text-black flex items-center justify-center hover:bg-zinc-200 transition-colors cursor-pointer">
+          <button type="submit" aria-label="Email Us" className="w-12 bg-white text-black flex items-center justify-center hover:bg-zinc-200 transition-colors cursor-pointer">
             <EightPointStar className="w-3.5 h-3.5 text-black" />
           </button>
         </div>
       </div>
 
-      <p role="status" aria-live="polite" className={`mt-3 min-h-[1.25rem] text-center sm:text-left text-xs ${error ? "text-red-300" : "text-[#38d9d0]"}`}>
-        {error || (sent ? "Thanks! We got your details and will be in touch within one business day." : "")}
+      <p role="status" aria-live="polite" className="mt-3 min-h-[1.25rem] text-center sm:text-left text-xs text-[#38d9d0]">
+        {draft && (
+          <>
+            Your message is ready in Gmail. Press Send there to finish. Gmail didn&apos;t open?{" "}
+            <a href={mailtoHref(draft)} className="underline underline-offset-2 hover:text-white">
+              Use your email app
+            </a>
+            .
+          </>
+        )}
       </p>
     </form>
   );

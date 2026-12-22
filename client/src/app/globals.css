@@ -52,3 +52,137 @@ body {
     opacity: 0;
   }
 }
+
+/* Brain loader, dots drawn on a canvas (components/site-loader.tsx) */
+.site-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  /* Safety net: clears the page even if JavaScript is off or fails */
+  animation: site-loader-out 0.5s ease 10s forwards;
+}
+/* Dark backdrop, kept separate so the dots can burst out over the revealed page */
+.site-loader::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--background);
+}
+/* Reveal: a circle opens from the brain, with a glowing edge, while the page settles into place */
+@property --site-loader-hole {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: -14%;
+}
+.site-loader[data-state="done"] {
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear 1.3s;
+}
+.site-loader[data-state="done"]::before,
+.site-loader[data-state="done"]::after {
+  animation: site-loader-reveal 1.3s cubic-bezier(0.65, 0, 0.25, 1) forwards;
+}
+.site-loader[data-state="done"]::before {
+  mask-image: radial-gradient(
+    circle at 50% calc(50% - 30px),
+    transparent var(--site-loader-hole),
+    #000 calc(var(--site-loader-hole) + 14%)
+  );
+}
+.site-loader[data-state="done"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle at 50% calc(50% - 30px),
+    transparent var(--site-loader-hole),
+    rgba(34, 229, 212, 0.28) calc(var(--site-loader-hole) + 7%),
+    transparent calc(var(--site-loader-hole) + 14%)
+  );
+}
+.site-loader[data-state="done"] canvas {
+  opacity: 0;
+  transition: opacity 0.7s ease 0.5s;
+}
+.site-loader[data-state="done"] .site-loader-text {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.site-loader[data-state="done"] ~ :not(script, noscript) {
+  transform-origin: 50% 50vh;
+  animation: site-loader-page-in 1.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes site-loader-reveal {
+  to {
+    --site-loader-hole: 105%;
+  }
+}
+@keyframes site-loader-page-in {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+.site-loader[data-state="skip"] {
+  display: none;
+}
+.site-loader canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.site-loader-text {
+  position: absolute;
+  inset-inline: 0;
+  /* Just under the brain, which is centred 30px above the middle */
+  top: calc(50% + min(400px, 76vw) * 0.423);
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+.site-loader-text b {
+  font-weight: inherit;
+  color: #22e5d4;
+}
+.site-loader-text i {
+  font-style: normal;
+  animation: site-loader-blink 1.6s ease-in-out infinite;
+}
+.site-loader[data-state] i {
+  animation-play-state: paused;
+}
+@keyframes site-loader-blink {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes site-loader-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-loader[data-state="done"] {
+    opacity: 0;
+    transition:
+      opacity 0.4s ease,
+      visibility 0s linear 0.4s;
+  }
+  .site-loader[data-state="done"]::before,
+  .site-loader[data-state="done"]::after,
+  .site-loader[data-state="done"] ~ :not(script, noscript) {
+    animation: none;
+  }
+  .site-loader i {
+    animation: none;
+  }
+}

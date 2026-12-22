@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import SiteLoader from "@/components/site-loader";
 import SmoothScroll from "@/components/smooth-scroll";
 import JsonLd from "@/components/seo/json-ld";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
@@ -84,6 +85,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
+        <SiteLoader />
         <SmoothScroll />
         {children}
       </body>

@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { EightPointStar } from "@/components/ui/eight-point-star";
 import { SITE } from "@/lib/site";
 import { SocialLinks } from "@/components/ui/social-links";
-import { sendContact } from "@/app/actions/contact";
+import { enquiryEmail, GENERAL_EMAIL, gmailWebHref, mailtoHref, openGmail, openGmailApp, type EmailDraft } from "@/lib/gmail";
 
 const INTERESTS = [
   "Web Design",
@@ -22,9 +22,7 @@ const FIELD =
 
 export default function ContactSection() {
   const [selected, setSelected] = useState<string[]>([]);
-  const [sent, setSent] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [error, setError] = useState("");
+  const [draft, setDraft] = useState<EmailDraft | null>(null);
 
   const toggle = (item: string) =>
     setSelected((cur) => (cur.includes(item) ? cur.filter((i) => i !== item) : [...cur, item]));
@@ -123,8 +121,16 @@ export default function ContactSection() {
                   </a>
                 </p>
                 <p>
-                  <a href={`mailto:${SITE.email}`} className="hover:text-white">
-                    {SITE.email}
+                  <a
+                    href={gmailWebHref(GENERAL_EMAIL)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => {
+                      if (openGmailApp(GENERAL_EMAIL)) e.preventDefault();
+                    }}
+                    className="hover:text-white"
+                  >
+                    Gmail {SITE.email}
                   </a>
                 </p>
               </address>
@@ -148,85 +154,72 @@ export default function ContactSection() {
               you with?
             </h3>
 
-            {sent ? (
-              <div className="mt-10 rounded-2xl border border-[#38d9d0]/40 bg-[#043b3a]/50 p-6">
-                <p className="text-lg font-medium text-white">Thanks, we got your message.</p>
-                <p className="mt-2 text-sm text-white/70">
-                  Our team will get back to you shortly to talk about your project.
-                </p>
+            <form
+              className="mt-8"
+              onSubmit={(e) => {
+                e.preventDefault();
+                const email = enquiryEmail(new FormData(e.currentTarget), selected);
+                setDraft(email);
+                openGmail(email);
+              }}
+            >
+              <p className="text-xs text-white/60">I&apos;m interested in</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {INTERESTS.map((item) => {
+                  const on = selected.includes(item);
+                  return (
+                    <button
+                      key={item}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => toggle(item)}
+                      className={`px-3.5 py-1.5 rounded-md border text-xs cursor-pointer transition-colors ${
+                        on
+                          ? "border-[#38d9d0] bg-[#043b3a] text-white"
+                          : "border-white/30 text-white/85 hover:border-white/60"
+                      }`}
+                    >
+                      {item}
+                    </button>
+                  );
+                })}
               </div>
-            ) : (
-              <form
-                className="mt-8"
-                onSubmit={async (e) => {
-                  e.preventDefault();
-                  setSending(true);
-                  setError("");
-                  const data = new FormData(e.currentTarget);
-                  data.set("interests", selected.join(", "));
-                  data.set("source", "Contact page");
-                  const res = await sendContact(data);
-                  setSending(false);
-                  if (res?.ok) setSent(true);
-                  else setError(res?.error ?? "Something went wrong. Please try again.");
-                }}
-              >
-                {/* Honeypot for bots, hidden from people */}
-                <input type="text" name="company_website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-                <p className="text-xs text-white/60">I&apos;m interested in</p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {INTERESTS.map((item) => {
-                    const on = selected.includes(item);
-                    return (
-                      <button
-                        key={item}
-                        type="button"
-                        aria-pressed={on}
-                        onClick={() => toggle(item)}
-                        className={`px-3.5 py-1.5 rounded-md border text-xs cursor-pointer transition-colors ${
-                          on
-                            ? "border-[#38d9d0] bg-[#043b3a] text-white"
-                            : "border-white/30 text-white/85 hover:border-white/60"
-                        }`}
-                      >
-                        {item}
-                      </button>
-                    );
-                  })}
-                </div>
 
-                <div className="mt-8 space-y-5">
-                  <input className={FIELD} name="name" placeholder="Your Name" required autoComplete="name" />
-                  <input className={FIELD} name="email" type="email" placeholder="E-mail" required autoComplete="email" />
-                  <input className={FIELD} name="phone" type="tel" placeholder="Phone" autoComplete="tel" />
-                  <textarea className={`${FIELD} min-h-[88px] resize-none`} name="message" placeholder="Message" rows={3} />
-                </div>
+              <div className="mt-8 space-y-5">
+                <input className={FIELD} name="name" placeholder="Your Name" required autoComplete="name" />
+                <input className={FIELD} name="email" type="email" placeholder="E-mail" required autoComplete="email" />
+                <input className={FIELD} name="phone" type="tel" placeholder="Phone" autoComplete="tel" />
+                <textarea className={`${FIELD} min-h-[88px] resize-none`} name="message" placeholder="Message" rows={3} maxLength={1000} />
+              </div>
 
-                {/* Dual-split submit button (same as the home hero) */}
-                <div className="mt-8 flex items-stretch gap-[2px] shadow-xl">
-                  <button
-                    type="submit"
-                    disabled={sending}
-                    className="flex-1 px-6 py-3 bg-white text-black text-xs font-medium tracking-wide hover:bg-zinc-200 transition-colors cursor-pointer disabled:opacity-70 disabled:cursor-wait"
-                  >
-                    {sending ? "Sending…" : "Submit"}
-                  </button>
-                  <button
-                    type="submit"
-                    aria-label="Submit"
-                    disabled={sending}
-                    className="w-12 bg-white text-black flex items-center justify-center hover:bg-zinc-200 transition-colors cursor-pointer"
-                  >
-                    <EightPointStar className="w-3.5 h-3.5 text-black" />
-                  </button>
-                </div>
-                {error && (
-                  <p role="alert" className="mt-4 text-sm text-red-300">
-                    {error}
+              {/* Dual-split submit button (same as the home hero) */}
+              <div className="mt-8 flex items-stretch gap-[2px] shadow-xl">
+                <button
+                  type="submit"
+                  className="flex-1 px-6 py-3 bg-white text-black text-xs font-medium tracking-wide hover:bg-zinc-200 transition-colors cursor-pointer"
+                >
+                  Submit
+                </button>
+                <button
+                  type="submit"
+                  aria-label="Submit"
+                  className="w-12 bg-white text-black flex items-center justify-center hover:bg-zinc-200 transition-colors cursor-pointer"
+                >
+                  <EightPointStar className="w-3.5 h-3.5 text-black" />
+                </button>
+              </div>
+              <div role="status" aria-live="polite">
+                {draft && (
+                  <p className="mt-4 text-sm text-white/70 leading-[1.6]">
+                    Your message is ready in Gmail. Press Send there to finish. Gmail didn&apos;t open?{" "}
+                    <a href={mailtoHref(draft)} className="text-[#38d9d0] underline underline-offset-2 hover:text-white">
+                      Use your email app
+                    </a>
+                    .
                   </p>
                 )}
-              </form>
-            )}
+              </div>
+            </form>
           </div>
         </div>
       </div>

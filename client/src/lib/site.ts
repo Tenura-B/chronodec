@@ -21,9 +21,9 @@ export const SITE = {
   foundingLocation: "Kandy, Sri Lanka",
   address: {
     street: clean(process.env.NEXT_PUBLIC_ADDRESS_STREET) ?? "360, Meewathura",
-    locality: "Peradeniya, Kandy",
+    locality: "Kandy",
     region: "Central Province",
-    postalCode: clean(process.env.NEXT_PUBLIC_ADDRESS_POSTAL_CODE) ?? "20564",
+    postalCode: clean(process.env.NEXT_PUBLIC_ADDRESS_POSTAL_CODE) ?? "20000",
     countryCode: "LK",
     country: "Sri Lanka",
   },
@@ -36,7 +36,7 @@ export const SITE = {
   facebook: "https://www.facebook.com/profile.php?id=61591494848871",
   instagram: "https://www.instagram.com/chronodec/",
   linkedin: "https://www.linkedin.com/in/chronodecit/",
-  fullAddress: "360, Meewathura, Peradeniya, Kandy, Sri Lanka, 20564",
+  fullAddress: "360, Meewathura, Kandy 20000, Sri Lanka",
   /** Comma-separated profile URLs (Facebook, LinkedIn, Instagram, X, YouTube, Google Business Profile). */
   sameAs: (clean(process.env.NEXT_PUBLIC_SOCIAL_LINKS) ?? "https://www.facebook.com/profile.php?id=61591494848871,https://www.instagram.com/chronodec/,https://www.linkedin.com/in/chronodecit/")
     .split(",")
@@ -82,4 +82,4 @@ export const SITE_PAGES = [
 ] as const;
 
 /** Update this date whenever page content changes meaningfully (used in the sitemap). */
-export const CONTENT_LAST_MODIFIED = "2026-12-19";
+export const CONTENT_LAST_MODIFIED = "2026-12-22";
