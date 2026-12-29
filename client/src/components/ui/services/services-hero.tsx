@@ -40,15 +40,14 @@ export default function ServicesHero() {
         {/* Centered title + description */}
         <div className="mt-8 sm:mt-10 lg:mt-8 flex flex-col items-center text-center">
           <h1 className="max-w-[860px] text-balance text-[2.1rem] sm:text-[3.1rem] lg:text-[3.3rem] xl:text-[3.6rem] font-light tracking-[-0.025em] leading-[1.08] text-white/95">
-            A digital agency{" "}
+            A software company in <span className="whitespace-nowrap">Sri Lanka,</span>{" "}
             <span className="text-[#38d9d0]">built around your growth.</span>
           </h1>
 
           <p className="mt-4 sm:mt-5 max-w-[620px] text-[13px] sm:text-[15px] font-light leading-[1.7] text-white/70">
-            Chronodec IT is a digital marketing and IT agency.
-            We specialise in web and mobile development, AI automation, ERP
-            systems and SEO, backed by strategy and thoughtful design to help
-            your business scale and connect with its audience.
+            Chronodec IT is a software development company based in Kandy, Sri
+            Lanka. We build custom web and mobile apps, ERP systems, e-commerce
+            stores and AI automation for businesses in Sri Lanka and worldwide.
           </p>
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">

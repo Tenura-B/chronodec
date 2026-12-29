@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import JsonLd from "@/components/seo/json-ld";
-import { breadcrumbSchema, servicesSchema, webPageSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqListSchema, servicesSchema, webPageSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import Footer from "@/components/ui/home/footer";
 import ServicesHero from "@/components/ui/services/services-hero";
@@ -10,6 +10,7 @@ import ServicesStatement from "@/components/ui/services/statement";
 import MissionVision from "@/components/ui/services/mission-vision";
 import Pricing from "@/components/ui/services/pricing";
 import FaqSection from "@/components/ui/home/faq";
+import { ABOUT_FAQS } from "@/lib/faq-data";
 
 export const metadata: Metadata = pageMetadata({
   title: "About Chronodec IT, a Software Company in Sri Lanka",
@@ -39,6 +40,7 @@ export default function AboutPage() {
             { name: "About", path: "/about" },
           ]),
           servicesSchema(),
+          faqListSchema(ABOUT_FAQS),
         ]}
       />
       <ServicesHero />
@@ -46,7 +48,15 @@ export default function AboutPage() {
       <MissionVision />
       <ServicesStatement />
       <Pricing />
-      <FaqSection />
+      <FaqSection
+        items={ABOUT_FAQS}
+        heading={
+          <>
+            Good to know{" "}
+            <span className="text-[#1a8280]">before we work together.</span>
+          </>
+        }
+      />
       <Footer />
     </div>
   );

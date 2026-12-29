@@ -1,6 +1,4 @@
-"use client";
-
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 
 // Section background: the brand green, kept light/mid so it is not too dark.
@@ -14,52 +12,48 @@ const FEATURED_GRADIENT =
 interface Plan {
   name: string;
   tagline: string;
-  monthly: number;
-  yearly: number; // per month, billed yearly
+  cta: string;
   features: string[];
   featured?: boolean;
 }
 
-// Placeholder plans and prices. Edit freely.
+// No prices shown: every project is quoted individually.
 const PLANS: Plan[] = [
   {
-    name: "Basic Plan",
-    tagline: "Ideal for small businesses",
-    monthly: 29,
-    yearly: 23,
+    name: "Launch",
+    tagline: "For small businesses getting online",
+    cta: "Get a Quote",
     features: [
-      "5-page responsive website",
-      "Modern UI design",
+      "Custom responsive website",
+      "Modern UI/UX design",
       "Basic SEO setup",
-      "Contact & lead forms",
-      "1 month of support",
+      "Contact forms and WhatsApp integration",
+      "Launch support",
     ],
   },
   {
-    name: "Business Plan",
-    tagline: "For growing businesses",
-    monthly: 59,
-    yearly: 47,
+    name: "Growth",
+    tagline: "For businesses ready to sell and scale online",
+    cta: "Get a Quote",
     featured: true,
     features: [
-      "Everything in Basic plan",
-      "Custom web app or CMS",
-      "AI chatbot integration",
-      "Analytics & reporting",
-      "3 months of support",
+      "Custom web app, mobile app or online store",
+      "Admin dashboard",
+      "Payment and third-party integrations",
+      "Analytics and reporting",
+      "Post-launch support",
     ],
   },
   {
-    name: "Premium Plan",
-    tagline: "Ideal for enterprises seeking scale",
-    monthly: 99,
-    yearly: 79,
+    name: "Enterprise",
+    tagline: "For companies that need to run smarter",
+    cta: "Let's Talk",
     features: [
-      "Everything in Business plan",
-      "ERP & e-commerce integration",
-      "AI agents & automation",
-      "Dedicated team & priority support",
-      "Ongoing growth & SEO",
+      "Custom ERP or SaaS platform",
+      "AI agents and workflow automation",
+      "Integration with your existing systems",
+      "User roles and secure access",
+      "Staff training and ongoing support",
     ],
   },
 ];
@@ -80,8 +74,6 @@ function Check({ featured }: { featured?: boolean }) {
 }
 
 export default function Pricing() {
-  const [yearly, setYearly] = useState(false);
-
   return (
     <section
       id="pricing"
@@ -92,45 +84,21 @@ export default function Pricing() {
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-[900px]">
-            <p className="text-xs sm:text-sm text-white/70 tracking-wide mb-2">Pricing</p>
+            <p className="text-xs sm:text-sm text-white/70 tracking-wide mb-2">Plans</p>
             <h2 className="text-[1.95rem] sm:text-[2.75rem] lg:text-[3.35rem] xl:text-[3.75rem] font-medium tracking-[-0.025em] leading-[1.08] text-white">
-              Simple plans that{" "}
+              Solutions that{" "}
               <span className="text-[#b9fff4]">grow with you.</span>
             </h2>
             <p className="mt-4 max-w-[520px] text-sm sm:text-[15px] leading-[1.65] text-white/75">
-              Unlock potential with plans designed for your growth, from your first
-              website to a fully automated digital business.
+              Every business is different, so every quote is too. Choose a starting point
+              and we&apos;ll shape it around your goals, scope and budget.
             </p>
-          </div>
-
-          {/* Monthly / Yearly toggle */}
-          <div className="flex items-center gap-3 text-xs text-white/80">
-            <span className={yearly ? "text-white/55" : "font-medium text-white"}>Monthly</span>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={yearly}
-              aria-label="Bill yearly"
-              onClick={() => setYearly((v) => !v)}
-              className="relative w-12 h-6 rounded-full bg-[#02272c] cursor-pointer"
-            >
-              <span
-                className={`absolute top-1 left-1 w-4 h-4 rounded-full bg-[#38d9d0] transition-transform duration-300 ${
-                  yearly ? "translate-x-6" : ""
-                }`}
-              />
-            </button>
-            <span className={yearly ? "font-medium text-white" : "text-white/55"}>Yearly</span>
-            <span className="px-2.5 py-1 rounded-full bg-white text-[#065a54] text-[11px] font-medium">
-              Save 20%
-            </span>
           </div>
         </div>
 
         {/* Plans */}
         <div className="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 items-stretch">
           {PLANS.map((plan) => {
-            const price = yearly ? plan.yearly : plan.monthly;
             const f = plan.featured;
             return (
               <article
@@ -148,20 +116,6 @@ export default function Pricing() {
                     {plan.tagline}
                   </p>
 
-                  <p className="mt-6 flex items-baseline gap-1.5">
-                    <span className={`text-sm ${f ? "text-[#38d9d0]" : "text-zinc-500"}`}>$</span>
-                    <span
-                      className={`text-[3.2rem] leading-none font-medium tracking-tight ${
-                        f ? "text-[#38d9d0]" : "text-zinc-950"
-                      }`}
-                    >
-                      {price}
-                    </span>
-                    <span className={`text-xs ${f ? "text-white/70" : "text-zinc-500"}`}>
-                      /monthly
-                    </span>
-                  </p>
-
                   <Link
                     href="/contact"
                     className={`mt-6 flex items-center justify-center w-full rounded-full py-3 text-[13px] font-medium transition-colors ${
@@ -170,7 +124,7 @@ export default function Pricing() {
                         : "border border-zinc-300 text-zinc-900 hover:bg-zinc-50"
                     }`}
                   >
-                    Select Plan
+                    {plan.cta}
                   </Link>
                 </div>
 

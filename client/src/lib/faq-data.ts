@@ -50,3 +50,37 @@ export const FAQS: FaqItem[] = [
       "Absolutely. We integrate with your current tools, databases and APIs, and can modernise legacy systems step by step without downtime.",
   },
 ];
+
+/** Questions about the company, shown on the About page and emitted as its FAQPage JSON-LD. */
+export const ABOUT_FAQS: FaqItem[] = [
+  {
+    question: "What does Chronodec IT do?",
+    answer:
+      "Chronodec IT is a software company in Kandy, Sri Lanka. We design and build custom websites, web and mobile apps, ERP systems, e-commerce stores and AI automation, and we support them with SEO and digital marketing.",
+  },
+  {
+    question: "Where is Chronodec IT based?",
+    answer:
+      "We are based at 360, Meewathura, Kandy 20000, Sri Lanka. We meet clients in person or work with them remotely.",
+  },
+  {
+    question: "Do you work with clients outside Sri Lanka?",
+    answer:
+      "Yes. We work with businesses across Sri Lanka and overseas. International projects run remotely, with video calls, weekly progress updates and a staging link so you can try the work as it is built.",
+  },
+  {
+    question: "Do you build custom software or use templates?",
+    answer:
+      "We build around how your business works. We start with your process, users and goals, then design and develop the features you need and connect them to your existing tools.",
+  },
+  {
+    question: "How much does a project cost?",
+    answer:
+      "It depends on the scope, so we quote each project individually. After a first call we agree the scope with you, then offer a fixed price per milestone or a monthly team engagement.",
+  },
+  {
+    question: "How do we get started?",
+    answer:
+      "Send us a message through the contact page or on WhatsApp and tell us what you want to build. We will arrange a free consultation to talk through your goals and the next steps.",
+  },
+];

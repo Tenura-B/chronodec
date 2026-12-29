@@ -82,4 +82,4 @@ export const SITE_PAGES = [
 ] as const;
 
 /** Update this date whenever page content changes meaningfully (used in the sitemap). */
-export const CONTENT_LAST_MODIFIED = "2026-12-22";
+export const CONTENT_LAST_MODIFIED = "2026-12-29";
